@@ -50,16 +50,16 @@ const moments = [
 ];
 
 // Daftar indikator audit APD
-// Silakan sesuaikan indikator ini dengan formulir audit rumah sakit.
+
 const indikatorAPD = [
     "RS memiliki kebijakan memantau ketaatan penggunaan alat pelindung diri.",
     "APD tersedia beberapa jenis dan ukuran.",
-    "Petugas menggunakan sarung tangan sesuai indikasi.",
-    "Petugas menggunakan gaun pelindung/apron sesuai kebutuhan.",
-    "Petugas menggunakan pelindung mata atau wajah sesuai risiko.",
-    "Petugas menggunakan pelindung kaki sesuai ketentuan.",
-    "Petugas melakukan pelepasan APD dengan benar.",
-    "Petugas melakukan kebersihan tangan setelah melepas APD."
+    "Tersedia sarung tangan yang memiliki ukuran yang tepat.",
+    "Tersimpan rapi dalam kotak atau plastik klip tertutup (tidak diletakkan langsung di meja atau benda lain.",
+    "Cara memakai sudah benar.",
+    "Sarung tangan sekali digunakan untuk setiap tindakan klinis atau waktu yang berbeda.",
+    "Sarung tangan steril dan non steril harus tersedia di area klinik/Ward.",
+    "Sarung tangan steril digunakan saat kontak dengan area/ bagian steril."
 ];
 
 
@@ -935,7 +935,7 @@ function tampilkanHandHygiene() {
                                     id="perawatHH"
                                     data-live-search="true"
                                     title="Pilih Nama Perawat"
-                                    disabled
+                        
                                     required>
                             </select>
                         </div>
@@ -1019,104 +1019,60 @@ function tampilkanHandHygiene() {
 
                     <div class="table-responsive">
 
-                        <table class="table table-bordered" id="tabelHH">
+                       <table class="table table-bordered" id="tabelHH">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="text-center align-middle">No</th>
+                                <th rowspan="2" class="align-middle">5 Moments</th>
+                                <th colspan="2" class="text-center">Hand Wash (HW)</th>
+                                <th colspan="2" class="text-center">Hand Rub (HR)</th>
+                                <th rowspan="2" class="text-center align-middle">NA</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center">Sesuai</th>
+                                <th class="text-center">Tidak Sesuai</th>
+                                <th class="text-center">Sesuai</th>
+                                <th class="text-center">Tidak Sesuai</th>
+                            </tr>
+                        </thead>
 
-                            <thead>
+                        <tbody>
+                            ${moments.map((moment, index) => `
+                                <tr id="rowMoment_${index}" class="moment-disabled">
+                                    <td class="text-center">${index + 1}</td>
+                                    <td><strong>${moment}</strong></td>
 
-                                <tr>
-
-                                    <th rowspan="2" class="text-center align-middle">
-                                        No
-                                    </th>
-
-                                    <th rowspan="2" class="align-middle">
-                                        5 Moments
-                                    </th>
-
-                                    <th colspan="3" class="text-center">
-                                        Hand Wash
-                                    </th>
-
-                                    <th colspan="3" class="text-center">
-                                        Hand Rub
-                                    </th>
-
-                                </tr>
-
-                                <tr>
-
-                                    <th class="text-center">Sesuai</th>
-                                    <th class="text-center">Tidak Sesuai</th>
-                                    <th class="text-center">NA</th>
-
-                                    <th class="text-center">Sesuai</th>
-                                    <th class="text-center">Tidak Sesuai</th>
-                                    <th class="text-center">NA</th>
-
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody>
-
-                                ${moments.map((moment, index) => `
-
-                                    <tr id="rowMoment_${index}"
-                                        class="moment-disabled">
-
+                                    ${["Sesuai", "Tidak Sesuai"].map(nilai => `
                                         <td class="text-center">
-                                            ${index + 1}
+                                            <input
+                                                type="radio"
+                                                name="wash_${index}"
+                                                value="${nilai}"
+                                                disabled>
                                         </td>
+                                    `).join("")}
 
-                                        <td>
-                                            <strong>${moment}</strong>
-
+                                    ${["Sesuai", "Tidak Sesuai"].map(nilai => `
+                                        <td class="text-center">
+                                            <input
+                                                type="radio"
+                                                name="rub_${index}"
+                                                value="${nilai}"
+                                                disabled>
                                         </td>
+                                    `).join("")}
 
-
-                                        <!-- HAND WASH -->
-
-                                        ${["Sesuai", "Tidak Sesuai", "NA"].map(nilai => `
-
-                                            <td class="text-center">
-
-                                                <input
-                                                    type="radio"
-                                                    name="wash_${index}"
-                                                    value="${nilai}"
-                                                    disabled
-                                                    >
-
-                                            </td>
-
-                                        `).join("")}
-
-
-                                        <!-- HAND RUB -->
-
-                                        ${["Sesuai", "Tidak Sesuai", "NA"].map(nilai => `
-
-                                            <td class="text-center">
-
-                                                <input
-                                                    type="radio"
-                                                    name="rub_${index}"
-                                                    value="${nilai}"
-                                                    disabled
-                                                    >
-
-                                            </td>
-
-                                        `).join("")}
-
-                                    </tr>
-
-                                `).join("")}
-
-                            </tbody>
-
-                        </table>
+                                    <td class="text-center">
+                                        <input
+                                            type="radio"
+                                            name="na_${index}"
+                                            value="NA"
+                                            disabled>
+                                    </td>
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
 
                     </div>
 
@@ -1183,73 +1139,84 @@ function tampilkanHandHygiene() {
         // CHECKBOX 5 MOMENTS
         // --------------------------------------
 
-        document.querySelectorAll(".checkbox-moment").forEach(checkbox => {
+// ==========================================
+// CHECKBOX 5 MOMENTS
+// ==========================================
 
-            checkbox.addEventListener("change", function() {
+document.querySelectorAll(".checkbox-moment").forEach(checkbox => {
 
-                const index = this.value;
-                const row = document.getElementById(`rowMoment_${index}`);
-                const inputs = row.querySelectorAll("input[type='radio']");
+    checkbox.addEventListener("change", function () {
 
-                if (this.checked) {
+        const index = this.value;
+        const row = document.getElementById(`rowMoment_${index}`);
+        const inputs = row.querySelectorAll("input[type='radio']");
 
-                    row.classList.remove("moment-disabled");
+        if (this.checked) {
 
-                    inputs.forEach(input => {
-                        input.disabled = false;
-                    });
+            row.classList.remove("moment-disabled");
 
-                } else {
-
-                    row.classList.add("moment-disabled");
-
-                    inputs.forEach(input => {
-                        input.disabled = true;
-                        input.checked = false;
-                    });
-
-                }
-
+            inputs.forEach(input => {
+                input.disabled = false;
             });
 
-        });
+        } else {
 
+            row.classList.add("moment-disabled");
 
-        // --------------------------------------
-        // PILIH HW ATAU HR
-        // --------------------------------------
-
-        document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
-
-            radio.addEventListener("change", function() {
-
-                const index = this.name.split("_")[1];
-
-                const wash = document.querySelectorAll(
-                    `input[name="wash_${index}"]`
-                );
-
-                const rub = document.querySelectorAll(
-                    `input[name="rub_${index}"]`
-                );
-
-                if (this.name.startsWith("wash_")) {
-
-                    rub.forEach(input => {
-                        input.checked = false;
-                    });
-
-                } else if (this.name.startsWith("rub_")) {
-
-                    wash.forEach(input => {
-                        input.checked = false;
-                    });
-
-                }
-
+            inputs.forEach(input => {
+                input.disabled = true;
+                input.checked = false;
             });
 
-        });
+        }
+
+    });
+
+});
+
+
+// ==========================================
+// PILIH HW, HR, ATAU NA
+// ==========================================
+
+document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
+
+    radio.addEventListener("change", function () {
+
+        const index = this.name.split("_")[1];
+
+        const wash = document.querySelectorAll(
+            `input[name="wash_${index}"]`
+        );
+
+        const rub = document.querySelectorAll(
+            `input[name="rub_${index}"]`
+        );
+
+        const na = document.querySelector(
+            `input[name="na_${index}"]`
+        );
+
+        if (this.name.startsWith("wash_")) {
+
+            rub.forEach(input => input.checked = false);
+            if (na) na.checked = false;
+
+        } else if (this.name.startsWith("rub_")) {
+
+            wash.forEach(input => input.checked = false);
+            if (na) na.checked = false;
+
+        } else if (this.name.startsWith("na_")) {
+
+            wash.forEach(input => input.checked = false);
+            rub.forEach(input => input.checked = false);
+
+        }
+
+    });
+
+});
 
 
 
@@ -1297,118 +1264,94 @@ function tampilkanHandHygiene() {
     });
 
 
-    // --------------------------------------
-    // SIMPAN HAND HYGIENE
-    // --------------------------------------
+// ==========================================
+// SIMPAN HAND HYGIENE
+// ==========================================
 
-    document.getElementById("formHandHygiene").addEventListener("submit", function(e) {
+document.getElementById("formHandHygiene")
+    .addEventListener("submit", function (e) {
 
-        e.preventDefault();
+    e.preventDefault();
 
-        const momentDipilih = [];
+    const momentDipilih = [];
 
-        const checkboxDipilih = document.querySelectorAll(
-            ".checkbox-moment:checked"
+    const checkboxDipilih = document.querySelectorAll(
+        ".checkbox-moment:checked"
+    );
+
+    if (checkboxDipilih.length === 0) {
+
+        tampilkanAlert(
+            "Silakan pilih minimal satu moment yang akan dinilai.",
+            "warning"
         );
 
-        if (checkboxDipilih.length === 0) {
+        return;
+    }
+
+    for (const checkbox of checkboxDipilih) {
+
+        const index = Number(checkbox.value);
+
+        const wash = document.querySelector(
+            `input[name="wash_${index}"]:checked`
+        );
+
+        const rub = document.querySelector(
+            `input[name="rub_${index}"]:checked`
+        );
+
+        const na = document.querySelector(
+            `input[name="na_${index}"]:checked`
+        );
+
+        if (!wash && !rub && !na) {
 
             tampilkanAlert(
-                "Silakan pilih minimal satu moment yang akan dinilai.",
+                `Silakan isi HW, HR, atau NA pada Moment ${index + 1}.`,
                 "warning"
             );
 
             return;
-
         }
 
-
-        
-        // Ambil jawaban setiap moment yang dipilih
-        for (const checkbox of checkboxDipilih) {
-
-            const index = Number(checkbox.value);
-
-            const wash = document.querySelector(
-                `input[name="wash_${index}"]:checked`
-            );
-
-            const rub = document.querySelector(
-                `input[name="rub_${index}"]:checked`
-            );
-
-            // Minimal salah satu harus diisi
-            if (!wash && !rub) {
-
-                tampilkanAlert(
-                    `Silakan isi minimal Hand Wash atau Hand Rub pada Moment ${index + 1}.`,
-                    "warning"
-                );
-
-                return;
-            }
-
-            momentDipilih.push({
-
-                moment: moments[index],
-
-                handWash: wash ? wash.value : null,
-
-                handRub: rub ? rub.value : null
-
-            });
-
-        }
-
-
-
-        const tanggal = document.getElementById("tanggalHH").value;
-
-        const unit = document.getElementById("unitHH").value;
-
-        const perawat = document.getElementById("perawatHH").value;
-
-        const kegiatan = document.getElementById("kegiatanHH").value;
-
-
-        const data = {
-
-            tanggal,
-
-            unit,
-
-            perawat,
-
-            kegiatan,
-
-            jenis: "Hand Hygiene",
-
-            moments: momentDipilih
-
-        };
-
-
-        dataHandHygiene.push(data);
-
-
-        aktivitasTerbaru.push({
-
-            tanggal,
-
-            jenis: "Hand Hygiene",
-
-            unit,
-
-            perawat
-
+        momentDipilih.push({
+            moment: moments[index],
+            handWash: wash ? wash.value : null,
+            handRub: rub ? rub.value : null,
+            na: na ? na.value : null
         });
 
+    }
 
-        tampilkanHandHygiene();
+    const tanggal = document.getElementById("tanggalHH").value;
+    const unit = document.getElementById("unitHH").value;
+    const perawat = document.getElementById("perawatHH").value;
+    const kegiatan = document.getElementById("kegiatanHH").value;
 
-        tampilkanAlert("Penilaian Hand Hygiene berhasil disimpan.");
+    const data = {
+        tanggal,
+        unit,
+        perawat,
+        kegiatan,
+        jenis: "Hand Hygiene",
+        moments: momentDipilih
+    };
 
+    dataHandHygiene.push(data);
+
+    aktivitasTerbaru.push({
+        tanggal,
+        jenis: "Hand Hygiene",
+        unit,
+        perawat
     });
+
+    tampilkanHandHygiene();
+
+    tampilkanAlert("Penilaian Hand Hygiene berhasil disimpan.");
+
+});
 
 }
 
@@ -1581,45 +1524,49 @@ function tampilkanTarikData() {
 
     function hitungNilaiHH(item) {
 
-        const momentDipilih = item.moments || [];
+    const momentDipilih = item.moments || [];
 
-        const opportunity = momentDipilih.length;
+    const opportunity = momentDipilih.length;
 
-        const action = momentDipilih.filter(moment => {
+    const action = momentDipilih.filter(moment => {
 
-            return moment.handWash === 'Sesuai' ||
-                   moment.handRub === 'Sesuai';
+        return moment.handWash === "Sesuai" ||
+               moment.handRub === "Sesuai";
 
-        }).length;
+    }).length;
 
-        if (opportunity === 0) return 0;
+    if (opportunity === 0) return 0;
 
-        return (action / opportunity) * 100;
+    return (action / opportunity) * 100;
 
-    }
+}
 
 
-    // =====================================
-    // DETAIL HAND HYGIENE
-    // =====================================
+// ==========================================
+// DETAIL HAND HYGIENE
+// ==========================================
 
-    function detailFormulirHH(item) {
+function detailFormulirHH(item) {
 
-        return (item.moments || []).map(m => {
+    return (item.moments || []).map(m => {
 
-            const wash = m.handWash
-                ? `Hand Wash: ${m.handWash}`
-                : '';
+        const wash = m.handWash
+            ? `Hand Wash: ${m.handWash}`
+            : "";
 
-            const rub = m.handRub
-                ? `Hand Rub: ${m.handRub}`
-                : '';
+        const rub = m.handRub
+            ? `Hand Rub: ${m.handRub}`
+            : "";
 
-            return `${m.moment} (${[wash, rub].filter(Boolean).join(', ') || '-'})`;
+        const na = m.na
+            ? `NA: ${m.na}`
+            : "";
 
-        }).join(' | ') || '-';
+        return `${m.moment} (${[wash, rub, na].filter(Boolean).join(", ") || "-"})`;
 
-    }
+    }).join(" | ") || "-";
+
+}
 
 
     // =====================================
@@ -1945,87 +1892,102 @@ function tampilkanTarikData() {
             }
 
 
-            // =================================
-            // EXPORT HAND HYGIENE
-            // =================================
+// =================================
+// EXPORT HAND HYGIENE
+// =================================
 
-            if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
+if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
 
-                const dataHHExport = data.filter(item =>
-                    item.jenis === 'Hand Hygiene'
+    const dataHHExport = data.filter(item =>
+        item.jenis === 'Hand Hygiene'
+    );
+
+    if (dataHHExport.length) {
+
+        const headers = [
+            'Tanggal',
+            'Unit',
+            'Nama Perawat',
+            'Kegiatan'
+        ];
+
+        moments.forEach((moment, i) => {
+
+            headers.push(
+                `Moment ${i + 1}`,
+                `HW ${i + 1}`,
+                `HR ${i + 1}`,
+                `NA ${i + 1}`
+            );
+
+        });
+
+        const rows = dataHHExport.map(item => {
+
+            const row = [
+                item.tanggal || '-',
+                item.unit || '-',
+                item.perawat || '-',
+                item.kegiatan || '-'
+            ];
+
+            moments.forEach(moment => {
+
+                const dataMoment = (item.moments || []).find(m =>
+                    m.moment === moment
                 );
 
-                if (dataHHExport.length) {
+                if (!dataMoment) {
 
-                    const headers = [
-                        'Tanggal',
-                        'Unit',
-                        'Nama Perawat',
-                        'Kegiatan'
-                    ];
+                    row.push('-', '-', '-', '-');
 
-                    moments.forEach((moment, i) => {
+                } else {
 
-                        headers.push(
-                            `Moment ${i + 1}`,
-                            `Hand Wash ${i + 1}`,
-                            `Hand Rub ${i + 1}`
-                        );
+                    const isNA =
+                        dataMoment.na === 'NA' ||
+                        dataMoment.handWash === 'NA' ||
+                        dataMoment.handRub === 'NA';
 
-                    });
-
-                    const rows = dataHHExport.map(item => {
-
-                        const row = [
-                            item.tanggal || '-',
-                            item.unit || '-',
-                            item.perawat || '-',
-                            item.kegiatan || '-'
-                        ];
-
-                        moments.forEach(moment => {
-
-                            const dataMoment = (item.moments || []).find(m =>
-                                m.moment === moment
-                            );
-
-                            row.push(
-                                dataMoment ? (dataMoment.moment || '-') : '-',
-                                dataMoment ? (dataMoment.handWash || '-') : '-',
-                                dataMoment ? (dataMoment.handRub || '-') : '-'
-                            );
-
-                        });
-
-                        return row;
-
-                    });
-
-                    const worksheet = XLSX.utils.aoa_to_sheet([
-                        headers,
-                        ...rows
-                    ]);
-
-                    aturStyleExcel(worksheet, headers);
-
-                    const workbook = XLSX.utils.book_new();
-
-                    XLSX.utils.book_append_sheet(
-                        workbook,
-                        worksheet,
-                        'Data Hand Hygiene'
-                    );
-
-                    XLSX.writeFile(
-                        workbook,
-                        `Data_Hand_Hygiene_${new Date().toISOString().slice(0, 10)}.xlsx`
+                    row.push(
+                        dataMoment.moment || '-',
+                        isNA ? '-' : (dataMoment.handWash || '-'),
+                        isNA ? '-' : (dataMoment.handRub || '-'),
+                        isNA ? 'NA' : '-'
                     );
 
                 }
 
-                if (jenis === 'Hand Hygiene') return;
+            });
 
-            }
+            return row;
+
+        });
+
+        const worksheet = XLSX.utils.aoa_to_sheet([
+            headers,
+            ...rows
+        ]);
+
+        aturStyleExcel(worksheet, headers);
+
+        const workbook = XLSX.utils.book_new();
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            worksheet,
+            'Data Hand Hygiene'
+        );
+
+        XLSX.writeFile(
+            workbook,
+            `Data_Hand_Hygiene_${new Date().toISOString().slice(0, 10)}.xlsx`
+        );
+
+    }
+
+    if (jenis === 'Hand Hygiene') return;
+
+}
 
 
             // =================================
@@ -2155,9 +2117,9 @@ function tampilkanLaporan() {
                     <div class="col-md-4">
                         <label class="form-label">Jenis Laporan</label>
                         <select class="form-select" id="filterJenisLaporan">
-                            <option value="unitAPD">Rekap Unit-APD</option>
-                            <option value="unitHH">Rekap Unit-HH</option>
-                            <option value="pertanyaan">Rekap Pertanyaan</option>
+                            <option value="unitAPD">Laporan Unit-APD</option>
+                            <option value="unitHH">Laporan Unit-HH</option>
+                            <option value="pertanyaan">Laporan Pertanyaan</option>
                         </select>
                     </div>
 
@@ -2447,15 +2409,14 @@ function hitungRekapUnitHH(data) {
             const hasil = {
                 hwSesuai: 0,
                 hwTidak: 0,
-                hwNA: 0,
                 hrSesuai: 0,
                 hrTidak: 0,
-                hrNA: 0
+                na: 0
             };
 
             (item.moments || []).forEach(moment => {
 
-                // Hand Wash
+                // HAND WASH
                 if (moment.handWash) {
 
                     const statusHW = normalisasiJawaban(
@@ -2466,12 +2427,11 @@ function hitungRekapUnitHH(data) {
                         hasil.hwSesuai++;
                     } else if (statusHW === "tidakSesuai") {
                         hasil.hwTidak++;
-                    } else if (statusHW === "na") {
-                        hasil.hwNA++;
                     }
+
                 }
 
-                // Hand Rub
+                // HAND RUB
                 if (moment.handRub) {
 
                     const statusHR = normalisasiJawaban(
@@ -2482,9 +2442,21 @@ function hitungRekapUnitHH(data) {
                         hasil.hrSesuai++;
                     } else if (statusHR === "tidakSesuai") {
                         hasil.hrTidak++;
-                    } else if (statusHR === "na") {
-                        hasil.hrNA++;
                     }
+
+                }
+
+                // NA BERSAMA
+                const statusNA = normalisasiJawaban(moment.na);
+                const statusHWLegacy = normalisasiJawaban(moment.handWash);
+                const statusHRLegacy = normalisasiJawaban(moment.handRub);
+
+                if (
+                    statusNA === "na" ||
+                    statusHWLegacy === "na" ||
+                    statusHRLegacy === "na"
+                ) {
+                    hasil.na++;
                 }
 
             });
@@ -2495,15 +2467,13 @@ function hitungRekapUnitHH(data) {
             const jumlahPenilaian =
                 hasil.hwSesuai +
                 hasil.hwTidak +
-                hasil.hwNA +
                 hasil.hrSesuai +
                 hasil.hrTidak +
-                hasil.hrNA;
+                hasil.na;
 
             return {
                 tanggal: item.tanggal || "",
                 unit: item.unit || "",
-
                 ...hasil,
 
                 hasil: hitungPersentase(
@@ -2511,7 +2481,9 @@ function hitungRekapUnitHH(data) {
                     jumlahPenilaian
                 )
             };
+
         });
+
 }
 
 
@@ -2720,56 +2692,56 @@ function renderTabelLaporan() {
     // REKAP UNIT HH
     // ======================================
 
-    else if (jenis === "unitHH") {
+ else if (jenis === "unitHH") {
 
-        judul.textContent = "Rekap Unit Hand Hygiene";
+    judul.textContent = "Rekap Unit Hand Hygiene";
 
-        header.innerHTML = `
+    header.innerHTML = `
+        <tr>
+            <th>No</th>
+            <th>Tanggal</th>
+            <th>Unit</th>
+            <th>HW Sesuai</th>
+            <th>HW Tidak</th>
+            <th>HR Sesuai</th>
+            <th>HR Tidak</th>
+            <th>NA</th>
+            <th>Hasil</th>
+        </tr>
+    `;
+
+    const hasil = hitungRekapUnitHH(data);
+
+    if (hasil.length === 0) {
+
+        tabel.innerHTML = `
             <tr>
-                <th>No</th>
-                <th>Tanggal</th>
-                <th>Unit</th>
-                <th>HW Sesuai</th>
-                <th>HW Tidak</th>
-                <th>HW NA</th>
-                <th>HR Sesuai</th>
-                <th>HR Tidak</th>
-                <th>HR NA</th>
-                <th>Hasil</th>
+                <td colspan="9" class="text-center text-muted py-4">
+                    Belum ada data penilaian Hand Hygiene.
+                </td>
             </tr>
         `;
 
-        const hasil = hitungRekapUnitHH(data);
-
-        if (hasil.length === 0) {
-            tabel.innerHTML = `
-                <tr>
-                    <td colspan="10" class="text-center text-muted py-4">
-                        Belum ada data penilaian Hand Hygiene.
-                    </td>
-                </tr>
-            `;
-            return;
-        }
-
-        tabel.innerHTML = hasil.map((item, index) => `
-            <tr>
-                <td>${index + 1}</td>
-                <td>${item.tanggal}</td>
-                <td>${item.unit}</td>
-                <td>${item.hwSesuai}</td>
-                <td>${item.hwTidak}</td>
-                <td>${item.hwNA}</td>
-                <td>${item.hrSesuai}</td>
-                <td>${item.hrTidak}</td>
-                <td>${item.hrNA}</td>
-                <td class="fw-bold">
-                    ${item.hasil.toFixed(2)}%
-                </td>
-            </tr>
-        `).join("");
-
+        return;
     }
+
+    tabel.innerHTML = hasil.map((item, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${item.tanggal}</td>
+            <td>${item.unit}</td>
+            <td>${item.hwSesuai}</td>
+            <td>${item.hwTidak}</td>
+            <td>${item.hrSesuai}</td>
+            <td>${item.hrTidak}</td>
+            <td>${item.na}</td>
+            <td class="fw-bold">
+                ${item.hasil.toFixed(2)}%
+            </td>
+        </tr>
+    `).join("");
+
+}
 
     // ======================================
     // REKAP PERTANYAAN
@@ -3002,11 +2974,11 @@ function tampilkanPengaturan() {
         <div class="mb-4">
 
             <h4 class="fw-bold">
-                Pengaturan
+                Maintenance
             </h4>
 
             <p class="text-secondary">
-                Pengaturan sistem audit perawat.
+                Pemeliharaan sistem audit perawat.
             </p>
 
         </div>

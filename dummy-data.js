@@ -12,31 +12,30 @@ function muatDataDummy() {
     // Nama perawat contoh berdasarkan unit
     const perawatDummyPerUnit = {
         "IGD": [
-            "Siti Aminah",
-            "Dewi Lestari",
-            "Rina Marlina"
+            "Wahyu",
+            "Moraintan",
+            "Dewi"
         ],
 
         "ICU": [
-            "Andi Saputra",
-            "Maya Sari",
-            "Fitri Handayani"
+            "Melva",
+            "Emmylia",
+            "Lasminta"
         ],
 
         "NICU/PICU": [
-            "Nadia Putri",
-            "Rika Amelia"
+            "Rika",
+            "Lestina"
         ],
 
         "Poliklinik": [
-            "Putri Anggraini",
-            "Lina Marlina",
-            "Dina Safitri"
+            "Eka",
+            "Yanti",
         ],
 
         "Fisioterapi": [
-            "Rani Puspita",
-            "Ayu Wulandari"
+            "Yolanda",
+            "Sarmayasni"
         ],
 
         "OT": [
