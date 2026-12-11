@@ -149,6 +149,7 @@ function muatDataDummy() {
         const data = {
             tanggal: tanggal,
             unit: unit,
+            namaPenilai: "Kasmi",
             jenis: "APD",
             jawaban: jawaban
         };
@@ -158,7 +159,8 @@ function muatDataDummy() {
         aktivitasTerbaru.push({
             tanggal: tanggal,
             jenis: "APD",
-            unit: unit
+            unit: unit,
+            namaPenilai: "Kasmi",
         });
 
     }
@@ -220,6 +222,7 @@ function muatDataDummy() {
             unit: unit,
 
             perawat: perawat,
+            namaPenilai: "Kasmi",
 
             kegiatan: daftarKegiatanDummy[
                 i % daftarKegiatanDummy.length
@@ -240,6 +243,7 @@ function muatDataDummy() {
             jenis: "Hand Hygiene",
 
             unit: unit,
+            namaPenilai: "Kasmi",
 
             perawat: perawat
 

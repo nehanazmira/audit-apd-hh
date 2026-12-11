@@ -844,6 +844,7 @@ document.getElementById("formAPD").addEventListener("submit", function(e) {
     const data = {
         tanggal: tanggal,
         unit: unit,
+        namaPenilai: "Kasmi",
         jenis: "APD",
         jawaban: jawaban
     };
@@ -853,6 +854,7 @@ document.getElementById("formAPD").addEventListener("submit", function(e) {
 
     aktivitasTerbaru.push({
         tanggal: tanggal,
+        namaPenilai: "Kasmi",
         jenis: "APD",
         unit: unit,
     });
@@ -1333,6 +1335,7 @@ document.getElementById("formHandHygiene")
         tanggal,
         unit,
         perawat,
+        namaPenilai: "Kasmi",
         kegiatan,
         jenis: "Hand Hygiene",
         moments: momentDipilih
@@ -1344,7 +1347,8 @@ document.getElementById("formHandHygiene")
         tanggal,
         jenis: "Hand Hygiene",
         unit,
-        perawat
+        perawat,
+        namaPenilai: "Kasmi",
     });
 
     tampilkanHandHygiene();
@@ -1598,6 +1602,7 @@ function detailFormulirHH(item) {
                     <th>No</th>
                     <th>Tanggal</th>
                     <th>Unit</th>
+                    <th>Nama Penilai</th>
                     <th>Nilai</th>
                 </tr>
             `;
@@ -1616,7 +1621,6 @@ function detailFormulirHH(item) {
             }
 
             tbody.innerHTML = data.map((item, i) => {
-
                 const nilai = hitungNilaiAPD(item);
 
                 return `
@@ -1624,6 +1628,7 @@ function detailFormulirHH(item) {
                         <td>${i + 1}</td>
                         <td>${formatTanggal(item.tanggal)}</td>
                         <td>${item.unit || '-'}</td>
+                        <td>${item.namaPenilai || 'Kasmi'}</td>
                         <td>
                             <span class="fw-bold">
                                 ${nilai.toFixed(2)}%
@@ -1631,7 +1636,6 @@ function detailFormulirHH(item) {
                         </td>
                     </tr>
                 `;
-
             }).join('');
 
             return;
@@ -1651,6 +1655,7 @@ function detailFormulirHH(item) {
                     <th>Tanggal</th>
                     <th>Unit</th>
                     <th>Perawat</th>
+                    <th>Nama Penilai</th>
                     <th>Kegiatan</th>
                     <th>Hasil</th>
                 </tr>
@@ -1679,6 +1684,7 @@ function detailFormulirHH(item) {
                         <td>${formatTanggal(item.tanggal)}</td>
                         <td>${item.unit || '-'}</td>
                         <td>${item.perawat || '-'}</td>
+                        <td>${item.namaPenilai || 'Kasmi'}</td>
                         <td>${item.kegiatan || '-'}</td>
                         <td>
                             <span class="fw-bold">
@@ -1704,6 +1710,7 @@ function detailFormulirHH(item) {
                 <th>No</th>
                 <th>Tanggal</th>
                 <th>Unit</th>
+                <th>Nama Penilai</th>
                 <th>Jenis Audit</th>
                 <th>Hasil</th>
             </tr>
@@ -1722,31 +1729,27 @@ function detailFormulirHH(item) {
             return;
         }
 
-        tbody.innerHTML = data.map((item, i) => {
-
-            let detail = '-';
-
-            if (item.jenis === 'APD') {
-
-                detail = `${hitungNilaiAPD(item).toFixed(2)}%`;
-
-            } else {
-
-                detail = detailFormulirHH(item);
-
-            }
+                tbody.innerHTML = data.map((item, i) => {
+            const hasil = hitungNilaiHH(item);
 
             return `
                 <tr>
                     <td>${i + 1}</td>
                     <td>${formatTanggal(item.tanggal)}</td>
                     <td>${item.unit || '-'}</td>
-                    <td>${item.jenis}</td>
-                    <td>${detail}</td>
+                    <td>${item.namaPenilai || 'Kasmi'}</td>
+                    <td>${item.perawat || '-'}</td>
+                    <td>${item.kegiatan || '-'}</td>
+                    <td>
+                        <span class="fw-bold">
+                            ${hasil.toFixed(2)}%
+                        </span>
+                    </td>
                 </tr>
             `;
-
         }).join('');
+
+        return;
 
     }
 
@@ -1829,7 +1832,8 @@ function detailFormulirHH(item) {
 
                     const headers = [
                         'Tanggal',
-                        'Unit'
+                        'Unit',
+                        'Nama Penilai'
                     ];
 
                     indikatorAPD.forEach((indikator, i) => {
@@ -1845,7 +1849,8 @@ function detailFormulirHH(item) {
 
                         const row = [
                             item.tanggal || '-',
-                            item.unit || '-'
+                            item.unit || '-',
+                            item.namaPenilai || 'Kasmi'
                         ];
 
                         indikatorAPD.forEach(indikator => {
@@ -1908,6 +1913,7 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
             'Tanggal',
             'Unit',
             'Nama Perawat',
+            'Nama Penilai',
             'Kegiatan'
         ];
 
@@ -1928,6 +1934,7 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
                 item.tanggal || '-',
                 item.unit || '-',
                 item.perawat || '-',
+                item.namaPenilai || 'Kasmi',
                 item.kegiatan || '-'
             ];
 
