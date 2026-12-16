@@ -96,7 +96,6 @@ function muatDataDummy() {
         "Sesuai",
         "Sesuai",
         "Tidak Sesuai",
-        "NA"
     ];
 
     // Membuat tanggal selama 20 hari terakhir

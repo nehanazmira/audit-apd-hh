@@ -52,14 +52,22 @@ const moments = [
 // Daftar indikator audit APD
 
 const indikatorAPD = [
-    "RS memiliki kebijakan memantau ketaatan penggunaan alat pelindung diri.",
-    "APD tersedia beberapa jenis dan ukuran.",
-    "Tersedia sarung tangan yang memiliki ukuran yang tepat.",
-    "Tersimpan rapi dalam kotak atau plastik klip tertutup (tidak diletakkan langsung di meja atau benda lain.",
-    "Cara memakai sudah benar.",
-    "Sarung tangan sekali digunakan untuk setiap tindakan klinis atau waktu yang berbeda.",
-    "Sarung tangan steril dan non steril harus tersedia di area klinik/Ward.",
-    "Sarung tangan steril digunakan saat kontak dengan area/ bagian steril."
+    "Tersedia sarung tangan yang memiliki ukuran yang tepat",
+    "Tersimpan rapi dalam kotak atau plastik klip tertutup (tidak diletakkan langsung di meja atau benda lain",
+    "Cara memakai sudah benar",
+    "Sarung tangan sekali digunakan untuk setiap tindakan klinis atau waktu yang berbeda",
+    "Sarung tangan steril dan non steril harus tersedia di area klinik/Ward",
+    "Sarung tangan steril digunakan saat kontak dengan area/ bagian steril",
+    "Digunakan saat melakukan prosedur invasif/aseptik",
+    "Digunakan bila ada resiko kontak dengan darah/ cairan tubuh pasien dan alat/lingkungan yang terkontaminasi",
+    "Diganti segera bila robek atau akan melakukan prosedur bersih berikutnya",
+    "Segera lepas jika tindakan sudah selesai dilakukan",
+    "Cara melepas sudah benar",
+    "Buang sarung tangan yang telah dipakai ke kantong plastik kuning sebelum melanjutkan aktivitas lainnya",
+    "Cuci tangan sebelum melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
+    "Cuci tangan setelah melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
+    "Cuci tangan setelah melepaskan sarung tangan (5 Moments of Hand Hygiene)",
+    "Petugas  yang alergi terhadap lateks, tersedia dari bahan sintetik",
 ];
 
 
@@ -394,11 +402,11 @@ function tampilkanDashboard() {
         <div class="mb-4">
 
             <h4 class="fw-bold mb-1">
-                Dashboard Audit Perawat
+                Dashboard Audit MTHI
             </h4>
 
             <p class="text-secondary">
-                Selamat datang di Sistem Penilaian Audit Perawat.
+                Selamat datang di Sistem Penilaian Audit MTHI.
             </p>
 
         </div>
@@ -408,34 +416,8 @@ function tampilkanDashboard() {
 
         <div class="row g-3 mb-4">
 
-            <div class="col-md-6 col-xl-3">
 
-                <div class="card dashboard-card">
-                    <div class="card-body">
-
-                        <div class="d-flex justify-content-between">
-
-                            <div>
-                                <p class="text-secondary mb-2">
-                                    Total Perawat
-                                </p>
-
-                                <h3 class="fw-bold">
-                                    ${totalPerawat}
-                                </h3>
-                            </div>
-
-                            <i class="bi bi-people fs-1 text-primary"></i>
-
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-
-
-            <div class="col-md-6 col-xl-3">
+            <div class="col-md-6 col-xl-4">
 
                 <div class="card dashboard-card">
                     <div class="card-body">
@@ -462,7 +444,7 @@ function tampilkanDashboard() {
             </div>
 
 
-            <div class="col-md-6 col-xl-3">
+            <div class="col-md-6 col-xl-4">
 
                 <div class="card dashboard-card">
                     <div class="card-body">
@@ -489,7 +471,7 @@ function tampilkanDashboard() {
             </div>
 
 
-            <div class="col-md-6 col-xl-3">
+            <div class="col-md-6 col-xl-4">
 
                 <div class="card dashboard-card">
                     <div class="card-body">
@@ -518,87 +500,7 @@ function tampilkanDashboard() {
         </div>
 
 
-        <!-- MENU AUDIT -->
-
-        <div class="card dashboard-card mb-4">
-
-            <div class="card-body p-4">
-
-                <h5 class="fw-bold mb-3">
-                    Menu Penilaian
-                </h5>
-
-                <div class="row g-3">
-
-                    <div class="col-md-6">
-
-                        <div class="border rounded p-3 h-100">
-
-                            <div class="d-flex align-items-center gap-3">
-
-                                <i class="bi bi-shield-check fs-1 text-warning"></i>
-
-                                <div>
-                                    <h6 class="fw-bold mb-1">
-                                        Audit Alat Pelindung Diri
-                                    </h6>
-
-                                    <p class="text-secondary small mb-2">
-                                        Penilaian kepatuhan penggunaan APD.
-                                    </p>
-
-                                    <button class="btn btn-sm btn-primary"
-                                        onclick="tampilkanAPD()">
-
-                                        Mulai Penilaian
-
-                                    </button>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="col-md-6">
-
-                        <div class="border rounded p-3 h-100">
-
-                            <div class="d-flex align-items-center gap-3">
-
-                                <i class="bi bi-droplet fs-1 text-info"></i>
-
-                                <div>
-                                    <h6 class="fw-bold mb-1">
-                                        Audit Hand Hygiene
-                                    </h6>
-
-                                    <p class="text-secondary small mb-2">
-                                        Penilaian kepatuhan 5 Moments.
-                                    </p>
-
-                                    <button class="btn btn-sm btn-primary"
-                                        onclick="tampilkanHandHygiene()">
-
-                                        Mulai Penilaian
-
-                                    </button>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+ 
 
         <!-- AKTIVITAS TERBARU -->
 
@@ -932,11 +834,11 @@ function tampilkanHandHygiene() {
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Nama Perawat</label>
+                            <label class="form-label">Nama yang Dinilai</label>
                             <select class="form-select selectpicker"
                                     id="perawatHH"
                                     data-live-search="true"
-                                    title="Pilih Nama Perawat"
+                                    title="Pilih Nama yang dinilai"
                         
                                     required>
                             </select>
@@ -1028,7 +930,6 @@ function tampilkanHandHygiene() {
                                 <th rowspan="2" class="align-middle">5 Moments</th>
                                 <th colspan="2" class="text-center">Hand Wash (HW)</th>
                                 <th colspan="2" class="text-center">Hand Rub (HR)</th>
-                                <th rowspan="2" class="text-center align-middle">NA</th>
                             </tr>
                             <tr>
                                 <th class="text-center">Sesuai</th>
@@ -1064,13 +965,7 @@ function tampilkanHandHygiene() {
                                         </td>
                                     `).join("")}
 
-                                    <td class="text-center">
-                                        <input
-                                            type="radio"
-                                            name="na_${index}"
-                                            value="NA"
-                                            disabled>
-                                    </td>
+                                  
                                 </tr>
                             `).join("")}
                         </tbody>
@@ -1178,7 +1073,7 @@ document.querySelectorAll(".checkbox-moment").forEach(checkbox => {
 
 
 // ==========================================
-// PILIH HW, HR, ATAU NA
+// PILIH HW, HR
 // ==========================================
 
 document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
@@ -1195,25 +1090,15 @@ document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
             `input[name="rub_${index}"]`
         );
 
-        const na = document.querySelector(
-            `input[name="na_${index}"]`
-        );
 
         if (this.name.startsWith("wash_")) {
 
             rub.forEach(input => input.checked = false);
-            if (na) na.checked = false;
+
 
         } else if (this.name.startsWith("rub_")) {
 
             wash.forEach(input => input.checked = false);
-            if (na) na.checked = false;
-
-        } else if (this.name.startsWith("na_")) {
-
-            wash.forEach(input => input.checked = false);
-            rub.forEach(input => input.checked = false);
-
         }
 
     });
@@ -1303,14 +1188,10 @@ document.getElementById("formHandHygiene")
             `input[name="rub_${index}"]:checked`
         );
 
-        const na = document.querySelector(
-            `input[name="na_${index}"]:checked`
-        );
-
-        if (!wash && !rub && !na) {
+        if (!wash && !rub ) {
 
             tampilkanAlert(
-                `Silakan isi HW, HR, atau NA pada Moment ${index + 1}.`,
+                `Silakan isi HW atau HR pada Moment ${index + 1}.`,
                 "warning"
             );
 
@@ -1321,7 +1202,6 @@ document.getElementById("formHandHygiene")
             moment: moments[index],
             handWash: wash ? wash.value : null,
             handRub: rub ? rub.value : null,
-            na: na ? na.value : null
         });
 
     }
@@ -1562,11 +1442,7 @@ function detailFormulirHH(item) {
             ? `Hand Rub: ${m.handRub}`
             : "";
 
-        const na = m.na
-            ? `NA: ${m.na}`
-            : "";
-
-        return `${m.moment} (${[wash, rub, na].filter(Boolean).join(", ") || "-"})`;
+        return `${m.moment} (${[wash, rub].filter(Boolean).join(", ") || "-"})`;
 
     }).join(" | ") || "-";
 
@@ -1922,8 +1798,7 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
             headers.push(
                 `Moment ${i + 1}`,
                 `HW ${i + 1}`,
-                `HR ${i + 1}`,
-                `NA ${i + 1}`
+                `HR ${i + 1}`
             );
 
         });
@@ -1946,20 +1821,14 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
 
                 if (!dataMoment) {
 
-                    row.push('-', '-', '-', '-');
+                    row.push('-', '-', '-');
 
                 } else {
 
-                    const isNA =
-                        dataMoment.na === 'NA' ||
-                        dataMoment.handWash === 'NA' ||
-                        dataMoment.handRub === 'NA';
-
                     row.push(
                         dataMoment.moment || '-',
-                        isNA ? '-' : (dataMoment.handWash || '-'),
-                        isNA ? '-' : (dataMoment.handRub || '-'),
-                        isNA ? 'NA' : '-'
+                        dataMoment.handWash || '-',
+                        dataMoment.handRub || '-'
                     );
 
                 }
@@ -1969,7 +1838,7 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
             return row;
 
         });
-
+        
         const worksheet = XLSX.utils.aoa_to_sheet([
             headers,
             ...rows
