@@ -141,19 +141,8 @@ const indikatorAPD = [
     "Cuci tangan setelah melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
     "Cuci tangan setelah melepaskan sarung tangan (5 Moments of Hand Hygiene)",
     "Petugas  yang alergi terhadap lateks, tersedia dari bahan sintetik",
-    "Digunakan bila ada risiko akan mengotori baju/ terpapar cairan tubuh pada staff ",
-    "Cara pemakaian sudah benar",
-    "Digunakan bila ada risiko tinggi akan terjadi paparan cairan tubuh secara luas ke tubuh staff",
-    "Diganti segera bila sudah tercemar dengan darah atau cairan tubuh dan sebelum meninggalkan area kerja",
-    "Cara melepas sudah benar",
-    "Segera lepas jika tindakan sudah selesai dilakukan",
-    "Lepas segera dengan hati-hati setelah digunakan tanpa mengkontaminasi bagian tubuh staff",
-    "Apron plastik digunakan sekali pakai (single use)",
-    "Apron plastik bekas pakai dibuang di kantong plastik kuning",
-    "Apron yang bisa dicuci setelah digunakan dipakai satu untuk satu petugas",
-    "Cuci tangan sebelum melakukan prosedur (5 Moments of Hand Hygiene)",
-    "Cuci tangan setelah selesai melakukan prosedur (5 Moments of Hand Hygiene",
-    "Staff dilatih cara menggunakan pelindung saluran nafas (fit testing)",
+    
+   
 ];
 
 
