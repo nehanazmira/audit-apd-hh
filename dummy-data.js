@@ -9,72 +9,6 @@ function muatDataDummy() {
     if (window.__dataDummySudahDimuat) return;
     window.__dataDummySudahDimuat = true;
 
-    // Nama perawat contoh berdasarkan unit
-    const perawatDummyPerUnit = {
-        "IGD": [
-            "Wahyu",
-            "Moraintan",
-            "Dewi"
-        ],
-
-        "ICU": [
-            "Melva",
-            "Emmylia",
-            "Lasminta"
-        ],
-
-        "NICU/PICU": [
-            "Rika",
-            "Lestina"
-        ],
-
-        "Poliklinik": [
-            "Eka",
-            "Yanti",
-        ],
-
-        "Fisioterapi": [
-            "Yolanda",
-            "Sarmayasni"
-        ],
-
-        "OT": [
-            "Sri Wahyuni",
-            "Nisa Oktaviani"
-        ],
-
-        "Laboratorium": [
-            "Mila Amelia",
-            "Rizka Anjani"
-        ],
-
-        "Radiologi": [
-            "Dewi Anggraini",
-            "Sari Purnama"
-        ],
-
-        "Farmasi": [
-            "Intan Permata",
-            "Nanda Putri"
-        ]
-    };
-
-    // Tambahkan nama dummy ke dropdown perawat
-    Object.entries(perawatDummyPerUnit).forEach(([unit, daftarNama]) => {
-
-        if (typeof daftarPerawatPerUnit !== "undefined") {
-
-            daftarPerawatPerUnit[unit] = [
-                ...new Set([
-                    ...(daftarPerawatPerUnit[unit] || []),
-                    ...daftarNama
-                ])
-            ];
-
-        }
-
-    });
-
     const daftarKegiatanDummy = [
         "Pemeriksaan pasien",
         "Pemberian tindakan keperawatan",
@@ -175,9 +109,9 @@ function muatDataDummy() {
             (i + 2) % daftarUnit.length
         ];
 
-        const daftarNama = perawatDummyPerUnit[unit];
+        const daftarNama = daftarStafPerUnit[unit] || [];
 
-        const perawat = daftarNama[
+        const staf = daftarNama[
             i % daftarNama.length
         ];
 
@@ -220,11 +154,11 @@ function muatDataDummy() {
 
             unit: unit,
 
-            perawat: perawat,
+            staf: staf,
             namaPenilai: "Kasmi",
 
-            kegiatan: daftarKegiatanDummy[
-                i % daftarKegiatanDummy.length
+            kegiatan: kegiatanHH[
+                i % kegiatanHH.length
             ],
 
             jenis: "Hand Hygiene",
@@ -244,7 +178,7 @@ function muatDataDummy() {
             unit: unit,
             namaPenilai: "Kasmi",
 
-            perawat: perawat
+            staf: staf
 
         });
 
@@ -252,13 +186,13 @@ function muatDataDummy() {
 
 
     // =================================================
-    // HITUNG TOTAL PERAWAT
+    // HITUNG TOTAL STAF
     // =================================================
 
-    totalPerawat = new Set(
+    totalStaf = new Set(
 
         dataHandHygiene
-            .map(item => item.perawat)
+            .map(item => item.staf)
             .filter(Boolean)
 
     ).size;

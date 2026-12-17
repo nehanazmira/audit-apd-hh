@@ -9,7 +9,7 @@ let dataAPD = [];
 let dataHandHygiene = [];
 let aktivitasTerbaru = [];
 
-let totalPerawat = 0;
+
 
 // Daftar unit
 const daftarUnit = [
@@ -21,24 +21,61 @@ const daftarUnit = [
     "OT",
     "Laboratorium",
     "Radiologi",
-    "Farmasi",
-
+    "Farmasi"
 ];
 
-const daftarPerawatPerUnit = {
+// Daftar staf berdasarkan unit
+const daftarStafPerUnit = {
 
-    "IGD": [],
-    "ICU": [],
-    "NICU/PICU": [],
-    "Poliklinik": [],
-    "Fisioterapi": [],
-    "OT": [],
-    "Laboratorium": [],
-    "Radiologi": [],
-    "Farmasi": [],
+    "IGD": [
+        "Wahyu",
+        "Moraintan",
+        "Dewi"
+    ],
 
+    "ICU": [
+        "Melva",
+        "Emmylia",
+        "Lasminta"
+    ],
+
+    "NICU/PICU": [
+        "Rika",
+        "Lestina"
+    ],
+
+    "Poliklinik": [
+        "Eka",
+        "Yanti"
+    ],
+
+    "Fisioterapi": [
+        "Yolanda",
+        "Sarmayasni"
+    ],
+
+    "OT": [
+        "Sri Wahyuni",
+        "Nisa Oktaviani"
+    ],
+
+    "Laboratorium": [
+        "Mila Amelia",
+        "Rizka Anjani"
+    ],
+
+    "Radiologi": [
+        "Dewi Anggraini",
+        "Sari Purnama"
+    ],
+
+    "Farmasi": [
+        "Intan Permata",
+        "Nanda Putri"
+    ]
 
 };
+
 
 // Daftar 5 Moments Hand Hygiene
 const moments = [
@@ -47,6 +84,42 @@ const moments = [
     "After body fluid",
     "After patient",
     "After patient surroundings"
+];
+
+// kegiatan Hand Hygiene
+const kegiatanHH = [
+    "Melakukan pemeriksaan tanda-tanda vital",
+    "Menyentuh atau memeriksa pasien",
+    "Membantu pasien makan/minum",
+    "Membantu pasien mobilisasi",
+    "Memasang infus",
+    "Memberikan injeksi",
+    "Melakukan perawatan luka",
+    "Memasang kateter urine",
+    "Melakukan pengisapan lendir (suction)",
+    "Mengambil sampel darah",
+    "Mengganti balutan luka",
+    "Menangani darah atau cairan tubuh",
+    "Membersihkan urine atau feses pasien",
+    "Melepas sarung tangan setelah tindakan",
+    "Melakukan pemeriksaan fisik pasien",
+    "Memberikan injeksi atau tindakan kepada pasien",
+    "Membantu pasien mandi atau personal hygiene",
+    "Setelah membantu pasien berpindah tempat",
+    "Setelah menyentuh pagar tempat tidur pasien",
+    "Merapikan tempat tidur pasien",
+    "Menyentuh meja atau lemari pasien",
+    "Menyentuh peralatan di sekitar pasien",
+    "Pemeriksaan tanda-tanda vital",
+    "Pemasangan dan perawatan infus",
+    "Pemberian obat injeksi",
+    "Perawatan luka",
+    "Pemasangan kateter",
+    "Pengambilan darah",
+    "Perawatan personal hygiene pasien",
+    "Penggantian linen tempat tidur",
+    "Suction",
+    "Kontak dengan lingkungan sekitar pasien"
 ];
 
 // Daftar indikator audit APD
@@ -68,6 +141,19 @@ const indikatorAPD = [
     "Cuci tangan setelah melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
     "Cuci tangan setelah melepaskan sarung tangan (5 Moments of Hand Hygiene)",
     "Petugas  yang alergi terhadap lateks, tersedia dari bahan sintetik",
+    "Digunakan bila ada risiko akan mengotori baju/ terpapar cairan tubuh pada staff ",
+    "Cara pemakaian sudah benar",
+    "Digunakan bila ada risiko tinggi akan terjadi paparan cairan tubuh secara luas ke tubuh staff",
+    "Diganti segera bila sudah tercemar dengan darah atau cairan tubuh dan sebelum meninggalkan area kerja",
+    "Cara melepas sudah benar",
+    "Segera lepas jika tindakan sudah selesai dilakukan",
+    "Lepas segera dengan hati-hati setelah digunakan tanpa mengkontaminasi bagian tubuh staff",
+    "Apron plastik digunakan sekali pakai (single use)",
+    "Apron plastik bekas pakai dibuang di kantong plastik kuning",
+    "Apron yang bisa dicuci setelah digunakan dipakai satu untuk satu petugas",
+    "Cuci tangan sebelum melakukan prosedur (5 Moments of Hand Hygiene)",
+    "Cuci tangan setelah selesai melakukan prosedur (5 Moments of Hand Hygiene",
+    "Staff dilatih cara menggunakan pelindung saluran nafas (fit testing)",
 ];
 
 
@@ -177,6 +263,21 @@ function formatTanggal(tanggal) {
         month: "long",
         year: "numeric"
     });
+
+}
+
+// Format tanggal khusus untuk Excel: MM/DD/YYYY
+function formatTanggalExcel(tanggal) {
+
+    if (!tanggal) return "-";
+
+    const [tahun, bulan, hari] = String(tanggal)
+        .slice(0, 10)
+        .split("-");
+
+    if (!tahun || !bulan || !hari) return tanggal;
+
+    return `${bulan}/${hari}/${tahun}`;
 
 }
 
@@ -522,7 +623,7 @@ function tampilkanDashboard() {
                                 <th>Tanggal</th>
                                 <th>Jenis Audit</th>
                                 <th>Unit</th>
-                                <th>Perawat</th>
+                                <th>Nama yang Dinilai</th>
                             </tr>
                         </thead>
 
@@ -543,7 +644,7 @@ function tampilkanDashboard() {
                                         <td>${formatTanggal(item.tanggal)}</td>
                                         <td>${item.jenis}</td>
                                         <td>${item.unit}</td>
-                                        <td>${item.perawat}</td>
+                                        <td>${item.staf}</td>
                                     </tr>
                                 `).join("")
                             }
@@ -646,20 +747,54 @@ function tampilkanAPD() {
                                 <tr>
                                     <th width="6%">No</th>
                                     <th>Indikator Penilaian</th>
-                                    <th class="text-center">Ya</th>
+                                    <th class="text-center ">Ya</th>
                                     <th class="text-center">Tidak</th>
                                     <th class="text-center">NA</th>
                                 </tr>
                             </thead>
 
-                            <tbody>
+                           
+                        <tbody>
+                            ${indikatorAPD.map((item, index) => {
 
-                                ${indikatorAPD.map((item, index) => `
+                                // Baris pembatas kategori
+                                let kategori = "";
+
+                                if (index === 0) {
+                                    kategori = `
+                                        <tr class="table">
+                                            <td colspan="5" class="fw-bold">
+                                                Sarung Tangan
+                                            </td>
+                                        </tr>
+                                    `;
+                                }
+
+                                if (index === 16) {
+                                    kategori = `
+                                        <tr class="table">
+                                            <td colspan="5" class="fw-bold">
+                                                Apron / Gaun Pelindung
+                                            </td>
+                                        </tr>
+                                    `;
+                                }
+
+                                 if (index === 28) {
+                                    kategori = `
+                                        <tr class="table">
+                                            <td colspan="5" class="fw-bold">
+                                                Masker Bedah  & Masker Respirator 
+                                            </td>
+                                        </tr>
+                                    `;
+                                }
+
+                                return `
+                                    ${kategori}
 
                                     <tr>
-
                                         <td>${index + 1}</td>
-
                                         <td>${item}</td>
 
                                         ${["Ya", "Tidak", "NA"].map(nilai => `
@@ -668,15 +803,16 @@ function tampilkanAPD() {
                                                     type="radio"
                                                     name="apd_${index}"
                                                     value="${nilai}"
-                                                    required>
+                                                    >
                                             </td>
                                         `).join("")}
 
                                     </tr>
+                                `;
 
-                                `).join("")}
+                            }).join("")}
+                        </tbody>
 
-                            </tbody>
 
                         </table>
 
@@ -730,7 +866,7 @@ document.getElementById("formAPD").addEventListener("submit", function(e) {
         // Pastikan semua indikator sudah dijawab
         if (!selected) {
             tampilkanAlert(
-                `Indikator nomor ${index + 1} belum diisi.`,
+                `Indikator belum diisi.`,
                 "warning"
             );
             return;
@@ -836,7 +972,7 @@ function tampilkanHandHygiene() {
                         <div class="col-md-6">
                             <label class="form-label">Nama yang Dinilai</label>
                             <select class="form-select selectpicker"
-                                    id="perawatHH"
+                                    id="stafHH"
                                     data-live-search="true"
                                     title="Pilih Nama yang dinilai"
                         
@@ -845,17 +981,18 @@ function tampilkanHandHygiene() {
                         </div>
 
                         <div class="col-md-6">
+                            <label class="form-label">Kegiatan</label>
 
-                            <label class="form-label">
-                                Kegiatan
-                            </label>
+                            <select class="form-select" id="kegiatanHH" required>
+                                <option value="">Pilih kegiatan</option>
 
-                            <input type="text"
-                                class="form-control"
-                                id="kegiatanHH"
-                                placeholder="Masukkan jenis kegiatan"
-                                required>
+                                ${kegiatanHH.map(kegiatan => `
+                                    <option value="${kegiatan}">
+                                        ${kegiatan}
+                                    </option>
+                                `).join('')}
 
+                            </select>
                         </div>
 
                     </div>
@@ -928,8 +1065,8 @@ function tampilkanHandHygiene() {
                             <tr>
                                 <th rowspan="2" class="text-center align-middle">No</th>
                                 <th rowspan="2" class="align-middle">5 Moments</th>
-                                <th colspan="2" class="text-center">Hand Wash (HW)</th>
-                                <th colspan="2" class="text-center">Hand Rub (HR)</th>
+                                <th colspan="2" class="text-center">Hand Wash</th>
+                                <th colspan="2" class="text-center">Hand Rub</th>
                             </tr>
                             <tr>
                                 <th class="text-center">Sesuai</th>
@@ -1003,30 +1140,30 @@ function tampilkanHandHygiene() {
     `;
 
         // ==========================================
-        // DROPDOWN PERAWAT HAND HYGIENE
+        // DROPDOWN STAF HAND HYGIENE
         // ==========================================
 
         const unitHH = document.getElementById("unitHH");
-        const perawatHH = document.getElementById("perawatHH");
+        const stafHH = document.getElementById("stafHH");
 
         unitHH.addEventListener("change", function () {
             const unit = this.value;
-            const daftar = daftarPerawatPerUnit[unit] || [];
+            const daftar = daftarStafPerUnit[unit] || [];
 
-            perawatHH.innerHTML = "";
+            stafHH.innerHTML = "";
 
             daftar.forEach(nama => {
                 const option = document.createElement("option");
                 option.value = nama;
                 option.textContent = nama;
-                perawatHH.appendChild(option);
+                stafHH.appendChild(option);
             });
 
-            perawatHH.disabled = !unit;
+            stafHH.disabled = !unit;
 
             // Refresh Bootstrap Select
             if (typeof $ !== "undefined") {
-                $(perawatHH).selectpicker("refresh");
+                $(stafHH).selectpicker("refresh");
             }
         });
 
@@ -1117,10 +1254,10 @@ document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
         // Tunggu sampai proses reset bawaan HTML selesai
         setTimeout(() => {
 
-            // Sembunyikan kembali nama perawat jika diperlukan
-            const perawat = document.getElementById("perawatHH");
+            // Sembunyikan kembali nama staf jika diperlukan
+            const staf = document.getElementById("stafHH");
 
-            perawat.value = "";
+            staf.value = "";
             
             // Kembalikan semua checkbox 5 Moments
             document.querySelectorAll(".checkbox-moment")
@@ -1208,13 +1345,13 @@ document.getElementById("formHandHygiene")
 
     const tanggal = document.getElementById("tanggalHH").value;
     const unit = document.getElementById("unitHH").value;
-    const perawat = document.getElementById("perawatHH").value;
+    const staf = document.getElementById("stafHH").value;
     const kegiatan = document.getElementById("kegiatanHH").value;
 
     const data = {
         tanggal,
         unit,
-        perawat,
+        staf,
         namaPenilai: "Kasmi",
         kegiatan,
         jenis: "Hand Hygiene",
@@ -1227,7 +1364,7 @@ document.getElementById("formHandHygiene")
         tanggal,
         jenis: "Hand Hygiene",
         unit,
-        perawat,
+        staf,
         namaPenilai: "Kasmi",
     });
 
@@ -1530,7 +1667,7 @@ function detailFormulirHH(item) {
                     <th>No</th>
                     <th>Tanggal</th>
                     <th>Unit</th>
-                    <th>Perawat</th>
+                    <th>Nama yang Dinilai</th>
                     <th>Nama Penilai</th>
                     <th>Kegiatan</th>
                     <th>Hasil</th>
@@ -1559,7 +1696,7 @@ function detailFormulirHH(item) {
                         <td>${i + 1}</td>
                         <td>${formatTanggal(item.tanggal)}</td>
                         <td>${item.unit || '-'}</td>
-                        <td>${item.perawat || '-'}</td>
+                        <td>${item.staf || '-'}</td>
                         <td>${item.namaPenilai || 'Kasmi'}</td>
                         <td>${item.kegiatan || '-'}</td>
                         <td>
@@ -1586,6 +1723,7 @@ function detailFormulirHH(item) {
                 <th>No</th>
                 <th>Tanggal</th>
                 <th>Unit</th>
+                <th>Nama yang Dinilai</th>
                 <th>Nama Penilai</th>
                 <th>Jenis Audit</th>
                 <th>Hasil</th>
@@ -1614,7 +1752,7 @@ function detailFormulirHH(item) {
                     <td>${formatTanggal(item.tanggal)}</td>
                     <td>${item.unit || '-'}</td>
                     <td>${item.namaPenilai || 'Kasmi'}</td>
-                    <td>${item.perawat || '-'}</td>
+                    <td>${item.staf || '-'}</td>
                     <td>${item.kegiatan || '-'}</td>
                     <td>
                         <span class="fw-bold">
@@ -1724,7 +1862,7 @@ function detailFormulirHH(item) {
                     const rows = dataAPDExport.map(item => {
 
                         const row = [
-                            item.tanggal || '-',
+                            formatTanggalExcel(item.tanggal),
                             item.unit || '-',
                             item.namaPenilai || 'Kasmi'
                         ];
@@ -1788,7 +1926,7 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
         const headers = [
             'Tanggal',
             'Unit',
-            'Nama Perawat',
+            'Nama yang Dinilai',
             'Nama Penilai',
             'Kegiatan'
         ];
@@ -1806,9 +1944,9 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
         const rows = dataHHExport.map(item => {
 
             const row = [
-                item.tanggal || '-',
+                formatTanggalExcel(item.tanggal),
                 item.unit || '-',
-                item.perawat || '-',
+                item.staf || '-',
                 item.namaPenilai || 'Kasmi',
                 item.kegiatan || '-'
             ];
@@ -2718,7 +2856,7 @@ function exportLaporanExcel() {
         dataExcel = hitungRekapUnitAPD(data).map((item, index) => ({
 
             "No": index + 1,
-            "Tanggal": item.tanggal,
+            "Tanggal": formatTanggalExcel(item.tanggal),
             "Unit": item.unit,
             "Sesuai": item.sesuai,
             "Tidak Sesuai": item.tidakSesuai,
@@ -2741,7 +2879,7 @@ function exportLaporanExcel() {
         dataExcel = hitungRekapUnitHH(data).map((item, index) => ({
 
             "No": index + 1,
-            "Tanggal": item.tanggal,
+            "Tanggal": formatTanggalExcel(item.tanggal),
             "Unit": item.unit,
 
             "HW Sesuai": item.hwSesuai,
@@ -2854,7 +2992,7 @@ function tampilkanPengaturan() {
             </h4>
 
             <p class="text-secondary">
-                Pemeliharaan sistem audit perawat.
+                Pemeliharaan sistem audit staf.
             </p>
 
         </div>
