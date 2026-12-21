@@ -125,6 +125,8 @@ const kegiatanHH = [
 // Daftar indikator audit APD
 
 const indikatorAPD = [
+
+    //sarung tangan
     "Tersedia sarung tangan yang memiliki ukuran yang tepat",
     "Tersimpan rapi dalam kotak atau plastik klip tertutup (tidak diletakkan langsung di meja atau benda lain",
     "Cara memakai sudah benar",
@@ -140,9 +142,55 @@ const indikatorAPD = [
     "Cuci tangan sebelum melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
     "Cuci tangan setelah melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
     "Cuci tangan setelah melepaskan sarung tangan (5 Moments of Hand Hygiene)",
-    "Petugas  yang alergi terhadap lateks, tersedia dari bahan sintetik",
-    
+    "Petugas  yang alergi terhadap lateks, tersedia dari bahan sintetik",  
+
+    //apron
+    "Digunakan bila ada risiko akan mengotori baju/ terpapar cairan tubuh pada staff ",
+    "Cara pemakaian sudah benar",
+    "Digunakan bila ada risiko tinggi akan terjadi paparan cairan tubuh secara luas ke tubuh staff",
+    "Diganti segera bila sudah tercemar dengan darah atau cairan tubuh dan sebelum meninggalkan area kerja",
+    "Cara melepas sudah benar",
+    "Segera lepas jika tindakan sudah selesai dilakukan",
+    "Lepas segera dengan hati-hati setelah digunakan tanpa mengkontaminasi bagian tubuh staff",
+    "Apron plastik digunakan sekali pakai (single use)","Apron plastik bekas pakai dibuang di kantong plastik kuning",
+    "Apron yang bisa dicuci setelah digunakan dipakai satu untuk satu petugas",
+    " Gaun pelindung bekas pakai dimasukkan dalam platik kuning  saat akan dibawa ke Dirty Utility atau dikirim ke Laundry",
+    "Cuci tangan sebelum melakukan prosedur (5 Moments of Hand Hygiene)",
+    "Cuci tangan setelah selesai melakukan prosedur (5 Moments of Hand Hygiene",
+
+    //masker
+    "Staff dilatih cara menggunakan pelindung saluran nafas (fit testing)",
+    "Staf teredukasi mengenai prosedur terkait alat pelindung diri ",
+    "Fit test dilakukan saat akan menggunakan masker N95 ",
+    "Masker bedah digunakan untuk menahan cipratan yang keluar sewaktu petugas kesehatan berbicara, batuk, atau bersin, atau ",
+    "Digunakan saat ada risiko percikan ke hidung atau mulut petugas kesehatan, atau ",
+    "Digunakan untuk memberikan perlindungan dari partikel berukuran besar (>5 μm) yang tersebar melalui batuk atu bersin ke orang yang berada di dekat pasien (kurang dari 1 meter) ",
+    "Respiratori proteksi (masker N95) digunakan bila ada indikasi : TB paru atau penyakit infeksi saluran napas akut lainnya sesuai SOP ",
+    " Diganti bila basah/lembab atau tercemar dengan darah/cairan tubuh lainnya ",
+    "Digunakan secara benar dan tidak digantung di dagu atau menyimpannya di dalam saku baju ",
+    "Dibuang segera di kantong plastik kuning saat prosedur selesai ",
+    "Cuci tangan sebelum melakukan prosedur (5 Moments of Hand Hygiene) ",
+    "Cuci tangan setelah selesai melakukan prosedur (5 Moments of Hand Hygiene) ",
+
+    //pelindung mata/wajah
+    "Digunakan jika ada kemungkinan paparan ke wajah/mata, contoh: saat melakukan prosedur di Poli Gigi, mencuci instrument, dll ",
+    "Lepaskan segera bila tidak digunakan lagi",
+    "Bersihkan dan keringkansebelum disimpan untuk pelindung mata/wajah yang dapat dipakai ulang (sesuai SOP)  ",
+    "Lepaskan segera bila tidak digunakan lagi; segera buang pelindung mata/wajah disposable ke dalam kantong plastik kuning ",
+
+
+    // sepatu boot
+    "Digunakan dimana ada potensi terpapar cairan tubuh pada kaki (operasi, menolong persalinan, dll) ",
+    "Cuci segera setiap kali selesai digunakan dengan air dan sabun serta keringkan sebelum disimpan ",
+
+    //penutup kepala/topi
+    "Tersimpan rapi dalam kotaknya",
+    "Penggunaan sesuai indikasi atau area perawatan yang wajib ",
+    "Cara pemakaian sudah benar",
+    "Segera lepas jika tindakan sudah selesai dilakukan",
+    "Dibuang ke dalam tempat sampah infeksius setelah digunakan",
    
+
 ];
 
 
@@ -769,11 +817,40 @@ function tampilkanAPD() {
                                     `;
                                 }
 
-                                 if (index === 28) {
+                                 if (index === 29) {
                                     kategori = `
                                         <tr class="table">
                                             <td colspan="5" class="fw-bold">
                                                 Masker Bedah  & Masker Respirator 
+                                            </td>
+                                        </tr>
+                                    `;
+                                }
+                                 if (index === 41) {
+                                    kategori = `
+                                        <tr class="table">
+                                            <td colspan="5" class="fw-bold">
+                                                Pelindung Mata / Wajah  
+                                            </td>
+                                        </tr>
+                                    `;
+                                }
+
+                                if (index === 46) {
+                                    kategori = `
+                                        <tr class="table">
+                                            <td colspan="5" class="fw-bold">
+                                                Sepatu Boot  
+                                            </td>
+                                        </tr>
+                                    `;
+                                }
+
+                                if (index === 48) {
+                                    kategori = `
+                                        <tr class="table">
+                                            <td colspan="5" class="fw-bold">
+                                                Penutup Kepala/Topi  
                                             </td>
                                         </tr>
                                     `;
