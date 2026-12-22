@@ -61,7 +61,7 @@ function muatDataDummy() {
     // 20 DATA DUMMY APD
     // =================================================
 
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 5; i++) {
 
         const unit = daftarUnit[
             i % daftarUnit.length
@@ -69,23 +69,41 @@ function muatDataDummy() {
 
         const tanggal = tanggalDummy(i);
 
-        const jawaban = indikatorAPD.map((indikator, index) => ({
+       
+        const kategoriAPD = [
+            { nama: "Sarung Tangan", mulai: 0, selesai: 16 },
+            { nama: "Apron / Gaun Pelindung", mulai: 16, selesai: 29 },
+            { nama: "Masker Bedah & Masker Respirator", mulai: 29, selesai: 41 },
+            { nama: "Pelindung Mata / Wajah", mulai: 41, selesai: 46 },
+            { nama: "Sepatu Boot", mulai: 46, selesai: 48 },
+            { nama: "Penutup Kepala / Topi", mulai: 48, selesai: indikatorAPD.length }
+        ];
 
-            indikator: indikator,
+        const kategoriDipilih = kategoriAPD.map(k => k.nama);
 
-            jawaban: pilihanAPD[
-                (i + index * 2) % pilihanAPD.length
-            ]
+        const jawaban = indikatorAPD.map((indikator, index) => {
+            const kategori = kategoriAPD.find(
+                k => index >= k.mulai && index < k.selesai
+            );
 
-        }));
+            return {
+                kategori: kategori ? kategori.nama : "",
+                indikator: indikator,
+                jawaban: pilihanAPD[
+                    (i + index * 2) % pilihanAPD.length
+                ]
+            };
+        });
 
         const data = {
             tanggal: tanggal,
             unit: unit,
             namaPenilai: "Kasmi",
             jenis: "APD",
+            kategoriDipilih: kategoriDipilih,
             jawaban: jawaban
         };
+
 
         dataAPD.push(data);
 
