@@ -16,12 +16,24 @@ const daftarUnit = [
     "IGD",
     "ICU",
     "NICU/PICU",
-    "Poliklinik",
-    "Fisioterapi",
     "OT",
+    "Delivery",
+    "1 West",
+    "2 West",
+    "2 East",
+    "3 West",
+    "3 East",
+    "Poliklinik",
     "Laboratorium",
-    "Radiologi",
+    "CSSD",
+    "Laundry",
+    "Gizi",
     "Farmasi",
+    "Radiologi",
+    "Sanitasi",
+    "Cleaning Service",
+    "Pemulasaraan Jenazah",
+    "Ambulance",
     "Dokter"
 ];
 
@@ -29,51 +41,160 @@ const daftarUnit = [
 const daftarStafPerUnit = {
 
     "IGD": [
-        "Wahyu",
-        "Moraintan",
-        "Dewi"
+        "Wahyu Mauliate Siagian",
+        "Moraintan Purba, AMK",
+        "Dewi Nelvarida Sipayung, S.Kep, Ns",
+        "Dosma Setia M.Banjarnahor",
+        "Daniel Sibarani",
+        "Novita Dita Lestari Ginting",
+        "Ira Agustyne Damanik",
+        "Angga Wirananda",
+        "Olivia Zefanya Marla Ezer Panjaitan",
+        "Melisa Fitri Sihotang",
+        "Livia Irawita Pasaribu",
+        "Febrina Asapani Aritonang",
+        "Gilbert Estomihi Simatupang",
+        "Desi Noviyanti Hutabarat, AMK",
+        "Herdayanti",
+        "Siti Halimah Siregar",
+        "Sona Harahap",
+
     ],
 
     "ICU": [
-        "Melva",
-        "Emmylia",
-        "Lasminta"
+        "Elvi Juliana Simangunsong, AMK",
+        "Melva Pasaribu",
+        "Emmylia Dwita Anggraini",
+        "Lasminta Manurung",
+        "Cucen Doreslina Simanullang",
+        "Adryan Situmeang",
+        "Tiomsa Rusniati Lubis",
+        "Wanda",
+        "Ghadati Fildzah Girsang",
+        "Vivi Dhea Pertiwi",
+        "Erpanto Januari Manurung",
+        "Ande Faskah Giovanni Siahaan",
+        "Yuni Sarah Panjaitan",
+
     ],
 
     "NICU/PICU": [
-        "Rika",
-        "Lestina"
+        "Rika Patikasari Ramadhani",
+        "Eka Rysanti Silalahi",
+        "Dewita Sihombing, AMK",
+        "Anna Maria Sopiana Siregar, AMK",
+        "Indah Lestari, AMd.Keb",
+        "Lestina Silitonga, AMK",
+        "Dian Armayuwinda Afni, AMK",
+        "Irna Martina Damanik",
+        "Rita Herdianti Nainggolan",
+
+    ],
+
+    "1 West": [
+        "Rismauli Siahaan",
+        "Cindy Kasih Sibarani",
+        "Sri Larasati Reka Pertiwi",
+        "Citra Agustriani",
+        "Almida Karina Purba",
+        "Damenti Butar-butar, AMK",
+        "Veni Rayi sekar Sari",
+        "Lidya Arni Januarita Simbolon",
+        "Ulfa Agnes Sihombing",
+        "Lusi Putri Sari Siregar",
+
+    ],
+
+    "2 West": [
+        "Margaret Zigler Hasugian",
+        "Lisda  Rohani Purba",
+        "Dwi Kartika Ginting",
+        "Cantika Ulina Simanungkalit",
+        "Dina Rafika Sianturi",
+        "Meta Risky Ani Pardede",
+        "Afrisyah Rani",
+        "Elly Vera Ginting",
+        "Lidya Feronika Hutabarat",
+        "Livin Siska Pandiangan",
+        "Irma Nopita Sari Sipahutar",
+        "Wita Imelda",
+        "Tasya Claudia Silitonga",
+        "Vida Valina Sihombing",
+        "Rani Oktavia Gultom",
+        "Glorya Rosalina S",
+    ],
+
+    "2 East": [
+        "Elmi Yulfani Sinaga",
+        "Nur Panca Adelina Nasution",
+        "Angeli M.Simanjuntak",
+        "Suriani Megawati Rajagukguk",
+        "Jeremi F.A Siburian",
+        "Sri Yeni Siburian",
+        "Novi Yanti Sinaga",
+        "Estauli Manurung",
+        "Shella Triwandila",
+        "Aina Hadisty Rangkuti",
+        "Erlin Putri Marpaung",
+        "Aprida Veronika Haloho",
+        "Kiki Andriani Manurung",
+    ],
+
+    "3 West": [
+        "Antonius Saragi",
+        "Tris Januarita Siregar, AMK",
+        "Emma Ulina Pangaribuan, S.Kep,Ns",
+        "Yusnidar Sianturi",
+        "Miranda Helty Parapat",
+        "Sisilia Margarenta Mahulae",
+        "Siti Nawira",
+        "Hana Cristin Noraida Pangaribuan",
+        "Noventina Marbun",
+        "Desi Natalia Nababan",
+        "Melin Samosir",
+        "Nadia Ronauli Sipangkar",
+        "Divani Mandasari",
+        "Indri Y.P Simatupang",
+        "Samsi Julia Astuti Sirait",
+        "Brenda Marissa Chrisanty Peranginangin",
+
+    ],
+
+    "3 East": [
+        "Aprilia Habeahan",
+        "Kristy Veronika Situmeang",
+        "Lidia Purba",
+        "Tresia Ebenia Ezra Purba",
+        "Yunita Sukmawanti Saragih",
+        "Asima IP Sihombing",
+        "Erika Sri Aginta Ginting",
+        "Nova Natasya Peranginangin",
+        "Elisa Afpriani Simanungkalit",
+        "Marselina Ronauli Simanjuntak",
+        "Larssaty Syahrunisa",
+        "Yosi Meichi Sianturi",
+        "Tri Wahyuni Munthe",
+        "Wita Sion Rosenni Sinaga",
+        "Nur Anggraini",
+        "Kathrin Abella Saragih",
+        "Gomgom",
     ],
 
     "Poliklinik": [
-        "Eka",
-        "Yanti"
-    ],
-
-    "Fisioterapi": [
-        "Yolanda",
-        "Sarmayasni"
-    ],
-
-    "OT": [
-        "Andre",
-        "Dita"
+        ""
     ],
 
     "Laboratorium": [
-        "Nabila",
-        "Rizka"
+        ""
     ],
 
-    "Radiologi": [
-        "Dewi Anggraini",
-        "Sari Purnama"
+    "CSSD": [
+        ""
     ],
 
-    "Farmasi": [
-        "Rizki",
-        "Erika"
-    ]
+    "Laundry": [
+        ""
+    ],
 
 };
 
@@ -127,72 +248,38 @@ const kegiatanHH = [
 
 const indikatorAPD = [
 
-    //sarung tangan
-    "Tersedia sarung tangan yang memiliki ukuran yang tepat",
-    "Tersimpan rapi dalam kotak atau plastik klip tertutup (tidak diletakkan langsung di meja atau benda lain",
-    "Cara memakai sudah benar",
-    "Sarung tangan sekali digunakan untuk setiap tindakan klinis atau waktu yang berbeda",
-    "Sarung tangan steril dan non steril harus tersedia di area klinik/Ward",
-    "Sarung tangan steril digunakan saat kontak dengan area/ bagian steril",
-    "Digunakan saat melakukan prosedur invasif/aseptik",
-    "Digunakan bila ada resiko kontak dengan darah/ cairan tubuh pasien dan alat/lingkungan yang terkontaminasi",
-    "Diganti segera bila robek atau akan melakukan prosedur bersih berikutnya",
-    "Segera lepas jika tindakan sudah selesai dilakukan",
-    "Cara melepas sudah benar",
-    "Buang sarung tangan yang telah dipakai ke kantong plastik kuning sebelum melanjutkan aktivitas lainnya",
-    "Cuci tangan sebelum melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
-    "Cuci tangan setelah melakukan prosedur/sebelum memakai sarung tangan (5 Moments of Hand Hygiene)",
-    "Cuci tangan setelah melepaskan sarung tangan (5 Moments of Hand Hygiene)",
-    "Petugas  yang alergi terhadap lateks, tersedia dari bahan sintetik",  
-
-    //apron
-    "Digunakan bila ada risiko akan mengotori baju/ terpapar cairan tubuh pada staff ",
-    "Cara pemakaian sudah benar",
-    "Digunakan bila ada risiko tinggi akan terjadi paparan cairan tubuh secara luas ke tubuh staff",
-    "Diganti segera bila sudah tercemar dengan darah atau cairan tubuh dan sebelum meninggalkan area kerja",
-    "Cara melepas sudah benar",
-    "Segera lepas jika tindakan sudah selesai dilakukan",
-    "Lepas segera dengan hati-hati setelah digunakan tanpa mengkontaminasi bagian tubuh staff",
-    "Apron plastik digunakan sekali pakai (single use)","Apron plastik bekas pakai dibuang di kantong plastik kuning",
-    "Apron yang bisa dicuci setelah digunakan dipakai satu untuk satu petugas",
-    " Gaun pelindung bekas pakai dimasukkan dalam platik kuning  saat akan dibawa ke Dirty Utility atau dikirim ke Laundry",
-    "Cuci tangan sebelum melakukan prosedur (5 Moments of Hand Hygiene)",
-    "Cuci tangan setelah selesai melakukan prosedur (5 Moments of Hand Hygiene",
-
-    //masker
-    "Staff dilatih cara menggunakan pelindung saluran nafas (fit testing)",
-    "Staf teredukasi mengenai prosedur terkait alat pelindung diri ",
-    "Fit test dilakukan saat akan menggunakan masker N95 ",
-    "Masker bedah digunakan untuk menahan cipratan yang keluar sewaktu petugas kesehatan berbicara, batuk, atau bersin, atau ",
-    "Digunakan saat ada risiko percikan ke hidung atau mulut petugas kesehatan, atau ",
-    "Digunakan untuk memberikan perlindungan dari partikel berukuran besar (>5 μm) yang tersebar melalui batuk atu bersin ke orang yang berada di dekat pasien (kurang dari 1 meter) ",
-    "Respiratori proteksi (masker N95) digunakan bila ada indikasi : TB paru atau penyakit infeksi saluran napas akut lainnya sesuai SOP ",
-    " Diganti bila basah/lembab atau tercemar dengan darah/cairan tubuh lainnya ",
-    "Digunakan secara benar dan tidak digantung di dagu atau menyimpannya di dalam saku baju ",
-    "Dibuang segera di kantong plastik kuning saat prosedur selesai ",
-    "Cuci tangan sebelum melakukan prosedur (5 Moments of Hand Hygiene) ",
-    "Cuci tangan setelah selesai melakukan prosedur (5 Moments of Hand Hygiene) ",
-
-    //pelindung mata/wajah
-    "Digunakan jika ada kemungkinan paparan ke wajah/mata, contoh: saat melakukan prosedur di Poli Gigi, mencuci instrument, dll ",
-    "Lepaskan segera bila tidak digunakan lagi",
-    "Bersihkan dan keringkansebelum disimpan untuk pelindung mata/wajah yang dapat dipakai ulang (sesuai SOP)  ",
-    "Lepaskan segera bila tidak digunakan lagi; segera buang pelindung mata/wajah disposable ke dalam kantong plastik kuning ",
-
-
-    // sepatu boot
-    "Digunakan dimana ada potensi terpapar cairan tubuh pada kaki (operasi, menolong persalinan, dll) ",
-    "Cuci segera setiap kali selesai digunakan dengan air dan sabun serta keringkan sebelum disimpan ",
-
-    //penutup kepala/topi
-    "Tersimpan rapi dalam kotaknya",
-    "Penggunaan sesuai indikasi atau area perawatan yang wajib ",
-    "Cara pemakaian sudah benar",
-    "Segera lepas jika tindakan sudah selesai dilakukan",
-    "Dibuang ke dalam tempat sampah infeksius setelah digunakan",
+    "Menggunakan jenis APD sesuai risiko pajanan",
+    "Menggunakan APD dengan cara yang benar",
+    "Melakukan kebersihan tangan sebelum memakai APD",
+    "Melepas APD dengan teknik yang benar",
+    "Melakukan kebersihan tangan setelah melepas APD",
+    "Membuang atau mengelola APD sesuai ketentuan",
    
-
 ];
+
+const kegiatanAPD = [
+    "Pengambilan sampel darah vena",
+    "Pemasangan infus",
+    "Pemberian injeksi",
+    "Perawatan luka",
+    "Pemasangan kateter urin",
+    "Pemasangan NGT",
+    "Suction ETT/trakeostomi",
+    "Intubasi pasien",
+    "Resusitasi jantung paru",
+    "Tindakan operasi",
+    "Tindakan persalinan",
+    "Penanganan plasenta",
+    "Pemasangan dan pelepasan akses HD",
+    "Penanganan spesimen darah",
+    "Penanganan spesimen sputum",
+    "Dekontaminasi instrumen kotor",
+    "Pembersihan kamar isolasi",
+    "Penanganan tumpahan darah",
+    "Pengumpulan linen infeksius",
+    "Pengumpulan dan pengangkutan limbah medis",
+];
+
 
 
 // ==========================================
@@ -535,6 +622,30 @@ function tampilkanDashboard() {
     const totalHH = dataHandHygiene.length;
 
     const totalPenilaian = totalAPD + totalHH;
+    // Gabungkan seluruh aktivitas APD dan Hand Hygiene
+    const semuaAktivitas = [
+        ...dataAPD.map(item => ({
+            tanggal: item.tanggal,
+            jenis: "APD",
+            unit: item.unit,
+            staf: item.staf || item.namaYangDinilai || "-"
+        })),
+
+        ...dataHandHygiene.map(item => ({
+            tanggal: item.tanggal,
+            jenis: "Hand Hygiene",
+            unit: item.unit,
+            staf: item.staf || "-"
+        }))
+    ];
+
+    // Urutkan berdasarkan tanggal terbaru
+    semuaAktivitas.sort((a, b) => {
+        return new Date(b.tanggal) - new Date(a.tanggal);
+    });
+
+    // Ambil  aktivitas terbaru
+    const aktivitasDashboard = semuaAktivitas.slice(0, 15);
 
     dynamicContent.innerHTML = `
 
@@ -638,9 +749,6 @@ function tampilkanDashboard() {
 
         </div>
 
-
- 
-
         <!-- AKTIVITAS TERBARU -->
 
         <div class="card dashboard-card">
@@ -668,7 +776,7 @@ function tampilkanDashboard() {
                         <tbody>
 
                             ${
-                                aktivitasTerbaru.length === 0
+                                aktivitasDashboard.length === 0
                                 ?
                                 `<tr>
                                     <td colspan="5" class="text-center text-secondary">
@@ -676,13 +784,13 @@ function tampilkanDashboard() {
                                     </td>
                                 </tr>`
                                 :
-                                aktivitasTerbaru.slice(-5).reverse().map((item, index) => `
+                                aktivitasDashboard.map((item, index) => `
                                     <tr>
                                         <td>${index + 1}</td>
                                         <td>${formatTanggal(item.tanggal)}</td>
                                         <td>${item.jenis}</td>
-                                        <td>${item.unit}</td>
-                                        <td>${item.staf}</td>
+                                        <td>${item.unit || "-"}</td>
+                                        <td>${item.staf || "-"}</td>
                                     </tr>
                                 `).join("")
                             }
@@ -708,16 +816,6 @@ function tampilkanDashboard() {
 
 function tampilkanAPD() {
     showDynamicContent();
-
-    // Kategori APD berdasarkan urutan indikatorAPD
-    const kategoriAPD = [
-        { nama: "Sarung Tangan", mulai: 0, selesai: 16 },
-        { nama: "Apron / Gaun Pelindung", mulai: 16, selesai: 29 },
-        { nama: "Masker Bedah & Masker Respirator", mulai: 29, selesai: 41 },
-        { nama: "Pelindung Mata / Wajah", mulai: 41, selesai: 46 },
-        { nama: "Sepatu Boot", mulai: 46, selesai: 48 },
-        { nama: "Penutup Kepala / Topi", mulai: 48, selesai: indikatorAPD.length }
-    ];
 
     dynamicContent.innerHTML = `
         <div class="mb-4">
@@ -748,47 +846,81 @@ function tampilkanAPD() {
                             <label class="form-label">Unit</label>
                             ${pilihanUnit("unitAPD")}
                         </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Kegiatan</label>
+
+                            <select class="form-select" id="kegiatanAPD" required>
+                                <option value="">Pilih kegiatan</option>
+
+                                ${kegiatanAPD.map(kegiatan => `
+                                    <option value="${kegiatan}">
+                                        ${kegiatan}
+                                    </option>
+                                `).join('')}
+
+                            </select>
+                        </div>
                     </div>
 
                     <hr class="my-4">
 
-                    <h6 class="fw-bold mb-2">
-                        Pilih Jenis APD yang Akan Dinilai
+                
+                    <!-- TABEL PENILAIAN -->
+
+                    <h6 class="fw-bold mb-3">
+                        Formulir Penilaian APD
                     </h6>
 
-                    <p class="text-secondary small">
-                        Centang satu atau beberapa jenis APD.
-                        Indikator akan muncul sesuai pilihan.
-                    </p>
+                    <div class="table-responsive">
 
-                    <div class="row g-3 mb-4">
-                        ${kategoriAPD.map((kategori, index) => `
-                            <div class="col-md-6 col-lg-4">
-                                <label
-                                    class="border rounded p-3 d-flex align-items-center gap-2 h-100"
-                                    for="kategoriAPD_${index}"
-                                    style="cursor:pointer;">
+                        <table class="table table-bordered">
 
-                                    <input
-                                        type="checkbox"
-                                        class="form-check-input mt-0 checkbox-kategori-apd"
-                                        id="kategoriAPD_${index}"
-                                        value="${index}">
+                            <thead>
+                                <tr>
+                                    <th width="6%">No</th>
+                                    <th>Indikator Penilaian</th>
+                                    <th class="text-center ">Ya</th>
+                                    <th class="text-center">Tidak</th>
+                                    <th class="text-center">NA</th>
+                                </tr>
+                            </thead>
 
-                                    <span class="fw-semibold">
-                                        ${kategori.nama}
-                                    </span>
+                           
+                        <tbody>
+                            ${indikatorAPD.map((item, index) => {
 
-                                </label>
-                            </div>
-                        `).join("")}
+                                // Baris pembatas kategori
+                                let kategori = "";
+
+                                return `
+                                    ${kategori}
+
+                                    <tr>
+                                        <td>${index + 1}</td>
+                                        <td>${item}</td>
+
+                                        ${["Ya", "Tidak", "NA"].map(nilai => `
+                                            <td class="text-center">
+                                                <input
+                                                    type="radio"
+                                                    name="apd_${index}"
+                                                    value="${nilai}"
+                                                    >
+                                            </td>
+                                        `).join("")}
+
+                                    </tr>
+                                `;
+
+                            }).join("")}
+                        </tbody>
+
+
+                        </table>
+
                     </div>
 
-                    <div id="areaIndikatorAPD">
-                        <div class="alert alert-light border">
-                            Silakan pilih jenis APD terlebih dahulu.
-                        </div>
-                    </div>
 
                     <div class="d-flex justify-content-end gap-2 mt-4">
                         <button type="reset"
@@ -808,105 +940,6 @@ function tampilkanAPD() {
         </div>
     `;
 
-    const areaIndikator = document.getElementById("areaIndikatorAPD");
-
-    // ==========================================
-    // MENAMPILKAN INDIKATOR SESUAI CHECKLIST
-    // ==========================================
-
-    function renderIndikatorAPD() {
-
-        const kategoriDipilih = Array.from(
-            document.querySelectorAll(".checkbox-kategori-apd:checked")
-        ).map(checkbox => Number(checkbox.value));
-
-        if (kategoriDipilih.length === 0) {
-            areaIndikator.innerHTML = `
-                <div class="alert alert-light border">
-                    Silakan pilih jenis APD terlebih dahulu.
-                </div>
-            `;
-            return;
-        }
-
-        areaIndikator.innerHTML = kategoriDipilih.map(kategoriIndex => {
-
-            const kategori = kategoriAPD[kategoriIndex];
-
-            let baris = "";
-
-            for (
-                let index = kategori.mulai;
-                index < kategori.selesai;
-                index++
-            ) {
-                baris += `
-                    <tr>
-                        <td class="text-center">${index + 1}</td>
-
-                        <td>${indikatorAPD[index]}</td>
-
-                        <td class="text-center">
-                            <input type="radio"
-                                class="form-check-input"
-                                name="apd_${index}"
-                                value="Ya">
-                        </td>
-
-                        <td class="text-center">
-                            <input type="radio"
-                                class="form-check-input"
-                                name="apd_${index}"
-                                value="Tidak">
-                        </td>
-
-                        <td class="text-center">
-                            <input type="radio"
-                                class="form-check-input"
-                                name="apd_${index}"
-                                value="NA">
-                        </td>
-                    </tr>
-                `;
-            }
-
-            return `
-                <div class="mb-4">
-
-                    <h6 class="fw-bold mb-3">
-                        ${kategori.nama}
-                    </h6>
-
-                    <div class="table-responsive">
-                        <table class="table table-bordered align-middle">
-
-                            <thead class="table-light">
-                                <tr>
-                                    <th style="width:6%">No</th>
-                                    <th>Indikator Penilaian</th>
-                                    <th class="text-center">Ya</th>
-                                    <th class="text-center">Tidak</th>
-                                    <th class="text-center">NA</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                ${baris}
-                            </tbody>
-
-                        </table>
-                    </div>
-                </div>
-            `;
-
-        }).join("");
-    }
-
-    // Event checklist kategori
-    document.querySelectorAll(".checkbox-kategori-apd")
-        .forEach(checkbox => {
-            checkbox.addEventListener("change", renderIndikatorAPD);
-        });
 
     // ==========================================
     // RESET FORM
@@ -921,84 +954,67 @@ function tampilkanAPD() {
     // SIMPAN DATA APD
     // ==========================================
 
-    document.getElementById("formAPD")
-        .addEventListener("submit", function(e) {
+    document.getElementById("formAPD").addEventListener("submit", function(e) {
 
-            e.preventDefault();
+        e.preventDefault();
 
-            const tanggal = document.getElementById("tanggalAPD").value;
-            const unit = document.getElementById("unitAPD").value;
+        const tanggal = document.getElementById("tanggalAPD").value;
+        const unit = document.getElementById("unitAPD").value;
+        const kegiatan = document.getElementById("kegiatanAPD").value;
 
-            const kategoriDipilih = Array.from(
-                document.querySelectorAll(".checkbox-kategori-apd:checked")
-            ).map(checkbox => Number(checkbox.value));
+        // Ambil jawaban setiap indikator
+        const jawaban = [];
 
-            if (kategoriDipilih.length === 0) {
+        for (let index = 0; index < indikatorAPD.length; index++) {
+
+            const selected = document.querySelector(
+                `input[name="apd_${index}"]:checked`
+            );
+
+            // Pastikan semua indikator sudah dijawab
+            if (!selected) {
                 tampilkanAlert(
-                    "Silakan pilih minimal satu jenis APD.",
+                    `Indikator belum diisi.`,
                     "warning"
                 );
                 return;
             }
 
-            const jawaban = [];
-
-            // Periksa seluruh indikator pada kategori yang dipilih
-            for (const kategoriIndex of kategoriDipilih) {
-
-                const kategori = kategoriAPD[kategoriIndex];
-
-                for (
-                    let index = kategori.mulai;
-                    index < kategori.selesai;
-                    index++
-                ) {
-
-                    const selected = document.querySelector(
-                        `input[name="apd_${index}"]:checked`
-                    );
-
-                    if (!selected) {
-                        tampilkanAlert(
-                            `Silakan isi indikator nomor ${index + 1} pada kategori ${kategori.nama}.`,
-                            "warning"
-                        );
-                        return;
-                    }
-
-                    jawaban.push({
-                        kategori: kategori.nama,
-                        indikator: indikatorAPD[index],
-                        jawaban: selected.value
-                    });
-                }
-            }
-
-            const data = {
-                tanggal: tanggal,
-                unit: unit,
-                namaPenilai: "Kasmi",
-                jenis: "APD",
-                kategoriDipilih: kategoriDipilih.map(
-                    index => kategoriAPD[index].nama
-                ),
-                jawaban: jawaban
-            };
-
-            dataAPD.push(data);
-
-            aktivitasTerbaru.push({
-                tanggal: tanggal,
-                namaPenilai: "Kasmi",
-                jenis: "APD",
-                unit: unit
+            jawaban.push({
+                indikator: indikatorAPD[index],
+                jawaban: selected.value
             });
+        }
 
-            tampilkanAPD();
+        // Siapkan data
+        const data = {
+            tanggal: tanggal,
+            unit: unit,
+            kegiatan: kegiatan,
+            namaPenilai: "Kasmi",
+            jenis: "APD",
+            jawaban: jawaban
+        };
 
-            tampilkanAlert("Penilaian APD berhasil disimpan.");
+        // Simpan ke array
+        dataAPD.push(data);
+
+        aktivitasTerbaru.push({
+            tanggal: tanggal,
+            namaPenilai: "Kasmi",
+            jenis: "APD",
+            unit: unit,
+            kegiatan: kegiatan
         });
-}
+
+        // Tampilkan kembali halaman APD
+        tampilkanAPD();
+
+        tampilkanAlert("Penilaian APD berhasil disimpan.");
+
+    });
+
+    }
 
 
 // ==========================================
@@ -1696,13 +1712,12 @@ function detailFormulirHH(item) {
 
         document.getElementById('jumlahBarisTarik').textContent =
             `Menampilkan ${data.length} formulir.`;
-
-
+       
+        
         // =================================
         // TAMPILAN APD
         // =================================
 
-       
         if (jenis === 'APD') {
 
             thead.innerHTML = `
@@ -1711,14 +1726,15 @@ function detailFormulirHH(item) {
                     <th>Tanggal</th>
                     <th>Unit</th>
                     <th>Nama Penilai</th>
-                    <th>Jenis APD</th>
+                    <th>Kegiatan</th>
+
                 </tr>
             `;
 
             if (!data.length) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="5" class="text-center text-secondary py-4">
+                        <td colspan="6" class="text-center text-secondary py-4">
                             Tidak ada data APD.
                         </td>
                     </tr>
@@ -1726,45 +1742,23 @@ function detailFormulirHH(item) {
                 return;
             }
 
-            let nomor = 1;
+            tbody.innerHTML = data.map((item, index) => {
 
-            tbody.innerHTML = data.map(item => {
-
-                const jawabanItem = item.jawaban || [];
-
-                const kategoriDipilih = item.kategoriDipilih ||
-                    [...new Set(
-                        jawabanItem
-                            .map(j => j.kategori)
-                            .filter(Boolean)
-                    )];
-
-                if (!kategoriDipilih.length) {
-                    return `
-                        <tr>
-                            <td>${nomor++}</td>
-                            <td>${formatTanggal(item.tanggal)}</td>
-                            <td>${item.unit || '-'}</td>
-                            <td>${item.namaPenilai || 'Kasmi'}</td>
-                            <td>-</td>
-                        </tr>
-                    `;
-                }
-
-                return kategoriDipilih.map(kategori => `
+                return `
                     <tr>
-                        <td>${nomor++}</td>
+                        <td>${index + 1}</td>
                         <td>${formatTanggal(item.tanggal)}</td>
                         <td>${item.unit || '-'}</td>
                         <td>${item.namaPenilai || 'Kasmi'}</td>
-                        <td>${kategori}</td>
+                        <td>${item.kegiatan || '-'}</td>
                     </tr>
-                `).join('');
+                `;
 
             }).join('');
 
             return;
         }
+
 
 
 
@@ -1945,118 +1939,76 @@ function detailFormulirHH(item) {
 
 
 
-if (jenis === 'APD' || jenis === 'Semua') {
+        if (jenis === 'APD' || jenis === 'Semua') {
 
-    const dataAPDExport = data.filter(item =>
-        item.jenis === 'APD'
-    );
+            const dataAPDExport = data.filter(item =>
+                item.jenis === 'APD'
+            );
 
-    if (dataAPDExport.length) {
+            
+        if (dataAPDExport.length) {
 
-        const kategoriAPDExport = [
-            { nama: 'Sarung Tangan', mulai: 0, selesai: 16 },
-            { nama: 'Apron / Gaun Pelindung', mulai: 16, selesai: 29 },
-            { nama: 'Masker Bedah & Masker Respirator', mulai: 29, selesai: 41 },
-            { nama: 'Pelindung Mata / Wajah', mulai: 41, selesai: 46 },
-            { nama: 'Sepatu Boot', mulai: 46, selesai: 48 },
-            { nama: 'Penutup Kepala / Topi', mulai: 48, selesai: indikatorAPD.length }
-        ];
+            const headers = [
+                'Tanggal',
+                'Unit',
+                'Nama Penilai',
+                'Kegiatan'
+            ];
 
-        const daftarBaris = [];
+            // Tambahkan kolom indikator APD
+            indikatorAPD.forEach((indikator, index) => {
+                headers.push(`Pertanyaan ${index + 1}`);
+                headers.push(`Jawaban ${index + 1}`);
+            });
 
-        dataAPDExport.forEach(item => {
+            const rows = dataAPDExport.map(item => {
 
-            const jawabanItem = item.jawaban || [];
+                const jawabanItem = Array.isArray(item.jawaban)
+                    ? item.jawaban
+                    : [];
 
-            const kategoriDipilih = item.kategoriDipilih ||
-                [...new Set(
-                    jawabanItem.map(j => j.kategori).filter(Boolean)
-                )];
+                const row = [
+                    formatTanggalExcel(item.tanggal),
+                    item.unit || '-',
+                    item.namaPenilai || '-',
+                    item.kegiatan || '-'
+                ];
 
-            kategoriAPDExport.forEach(kategori => {
-
-                if (!kategoriDipilih.includes(kategori.nama)) return;
-
-                const daftarPertanyaan = [];
-
-                for (let i = kategori.mulai; i < kategori.selesai; i++) {
-
-                    const indikator = indikatorAPD[i];
+                indikatorAPD.forEach(indikator => {
 
                     const jawaban = jawabanItem.find(j =>
                         j.indikator === indikator
                     );
 
-                    daftarPertanyaan.push({
-                        indikator: indikator,
-                        jawaban: jawaban ? jawaban.jawaban : ''
-                    });
-                }
+                    row.push(indikator);
+                    row.push(jawaban ? jawaban.jawaban : '-');
 
-                daftarBaris.push({
-                    item: item,
-                    jenisAPD: kategori.nama,
-                    pertanyaan: daftarPertanyaan
                 });
 
+                return row;
             });
 
-        });
+            const worksheet = XLSX.utils.aoa_to_sheet([
+                headers,
+                ...rows
+            ]);
 
-        const jumlahMaksimal = Math.max(
-            0,
-            ...daftarBaris.map(row => row.pertanyaan.length)
-        );
+            aturStyleExcel(worksheet, headers);
 
-        const headers = [
-            'Tanggal',
-            'Unit',
-            'Nama Penilai',
-            'Jenis APD'
-        ];
+            const workbook = XLSX.utils.book_new();
 
-        for (let i = 1; i <= jumlahMaksimal; i++) {
-            headers.push(`Pertanyaan ${i}`, `Jawaban ${i}`);
+            XLSX.utils.book_append_sheet(
+                workbook,
+                worksheet,
+                'Data APD'
+            );
+
+            XLSX.writeFile(
+                workbook,
+                `Data_Audit_APD_${new Date().toISOString().slice(0, 10)}.xlsx`
+            );
         }
 
-        const rows = daftarBaris.map(dataItem => {
-
-            const item = dataItem.item;
-
-            const row = [
-                formatTanggalExcel(item.tanggal),
-                item.unit || '-',
-                item.namaPenilai || 'Kasmi',
-                dataItem.jenisAPD
-            ];
-
-            dataItem.pertanyaan.forEach(p => {
-                row.push(p.indikator, p.jawaban);
-            });
-
-            return row;
-        });
-
-        const worksheet = XLSX.utils.aoa_to_sheet([
-            headers,
-            ...rows
-        ]);
-
-        aturStyleExcel(worksheet, headers);
-
-        const workbook = XLSX.utils.book_new();
-
-        XLSX.utils.book_append_sheet(
-            workbook,
-            worksheet,
-            'Data APD'
-        );
-
-        XLSX.writeFile(
-            workbook,
-            `Data_Audit_APD_${new Date().toISOString().slice(0, 10)}.xlsx`
-        );
-    }
 
     if (jenis === 'APD') return;
 }
@@ -2712,6 +2664,7 @@ function hitungRekapPertanyaanAPD(data) {
         )
     }));
 }
+
 
 
 // ==========================================
