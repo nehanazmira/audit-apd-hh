@@ -18,6 +18,8 @@ const daftarUnit = [
     "NICU/PICU",
     "OT",
     "Delivery",
+    "Hemodialisa",
+    "Fisioterapi",
     "1 West",
     "2 West",
     "2 East",
@@ -181,19 +183,168 @@ const daftarStafPerUnit = {
     ],
 
     "Poliklinik": [
-        ""
+        "Jenni Sela Sihombing, S.Kep,Ns",
+        "Lorimba Winata Bakkara, S.Kep, Ns",
+        "Devi Widyastuti Nasution",
+        "Juniar Roria Pane, AMK",
+        "Rohaya Batubara, AMK",
+        "Nurlela Siregar, AMK",
+        "Nurliana Petra Marbun, AMK",
+        "Natalina Ramayana Purba, AMKG",
+        "Nursinta Purba, AMK",
+        "Yanti Alfrida Napitupulu, AMd.Keb",
+        "Eka Malini Sinaga, AMK",
+        "Marsella Fitri Astuti Turnip",
+        "Maria Gustiana Mariati",
+        "Zuhtriana Nirwani",
+
     ],
 
     "Laboratorium": [
-        ""
+        "Sumarni Saragih, AMAK",
+        "Efransia Simangunsong",
+        "Indra Salomo Silaban",        
+        "Putri Ayu Risito Sitorus",
+        "Darliana Siregar",
+        "Immanuel Bevin Silalahi",
+        "Nabila Rizki S",
+        "Sinta Marito Sianipar",
+        
     ],
 
     "CSSD": [
-        ""
+        "Juliana Astuti Damanik, AMK",
+        "Muhammad Hafidh",
+        "Regina Br Sembiring",
     ],
 
     "Laundry": [
-        ""
+        "Kristina Siregar",
+        "Epi Suyanti Girsang",
+        "Supiani",
+        "Hotmaliana Saragih",
+        "Kriston Syahputra Sitorus",
+        "Yosefin Tiurma R. Tampubolon",
+
+    ],
+
+    "Gizi":[
+        "Leny",
+        "Susanti",
+        "Eva Dasma Saragih",
+        "Herawati",
+        "Vivi Heriyani Purba",
+        "Murni Manihuruk",
+        "Rohni Dearmaulina Sinaga",
+        "Julinar Sastrawati Saragih",
+        "James Martien Wahono",
+        "Rujulin Pardosi",
+        "Junus Arianto Simanungkalit",
+        "Riski Dandi",
+        "Agita Azura Silalahi",
+        "Dewi Rospitasari Saragih",
+        "Dwi Hasanah",
+        "Chandra Marchelino Sinaga",
+
+    ],
+
+    "Farmasi":[
+        "apt. Osmi Jenny Romauli Sianturi, S.Farm",
+        "Novalina Silalahi",
+        "Hotnida Sipayung",
+        "Hendra Noris Juanly Purba",
+        "Syahni Roida Purba",
+        "Santi Elyna Panjaitan",
+        "Lian Pebriana Situmorang",
+        "Riski Nurhajijah",
+        "Asri Wahyuni Lubis",
+        "Lailan Thowila",
+        "Putri Nur Thania",
+        "Cristian Silalahi",
+        "Erika Tasya ",
+        "Bonanza Sahat Tua Simbolon",
+        "Susi Sentia Siagian",
+        "Dian Meitri Purba",
+        "Sri Natalia Saragih",
+        "Aulia Nurlaisya Fira",
+        "Devi Esri Valerina Turnip",
+
+    ],
+
+    "OT":[
+        "Ignatius Harlinton Zainald Gilbert Sirait",
+        "Syahvaz Rosalfi Azra",
+        "Jenny Vivian Sagala, AMK",
+        "Daniel Gunawan Siregar, AMK",
+        "Melfaria Hutabarat, AMK",
+        "Lasmina Girsang, AMK",
+        "Markus Pramudia Anantatur Aruan",
+        "Jhon Fidril Try Putra Sitinjak",
+        "Roygen Panjaitan",
+        "Agy Riska Olivia Tarigan",
+        "Thorn Wesly Parningotan Simamora",
+        "Abhet Bernauli Sihombing",
+        "Ivanberes Ompusunggu",
+        "Ricky Johannes Eka Putra Tarihoran",
+        "Debora Aspita Sitinjak",
+    ],
+
+    "Delivery":[
+        "Rosita Saragih, AMd.Keb",
+        "Yunitha Saragih, AMd.Keb",
+        "Dasawati Rohana Pandiangan, AMd.Keb",
+        "Helen Kristina Manik, AMd.Keb",
+        "Okta Meliana Tampubolon, AMd.Keb",
+        "Riani Mira Nova Purba, AMd.Keb",
+        "Imeli Ruth Thifani Sianturi, AMd.Keb",
+        "Irna Ima Wardhani",
+        "Juspina Apriyanti Siahaan",
+        "Ester Sitorus",
+        "Regita Aulia",
+    ],
+
+    "Hemodialisa":[
+        "Ermi Samdiana Purba, AMd. Kep",
+        "Martina Saragih, Amd. Kep",
+        "Candra Jatmiko, S.Kep, Ns",
+        "Rivaldi, S.Kep, Ns",
+        "Neni Yunita Panjaitan, S.Kep,Ns",
+        "Siti Aminah, Amd. Kep",
+        "Ari Irawan, Amd. Kep",
+        "Riris Artha Dhita Purba, Amd. Kep",
+        "Doni Hutagalung, Amd. Kep",
+        "Adinda Annisyah Putri",
+        "Indah Syah Putri",
+    ],
+
+    "Fisioterapi":[
+        "Sarmayasni Girsang,S.Tr.Ftr",
+        "Yolanda Ariesta Purba",
+        "Martiolo Afriani Siburian",
+        "Sauri Naura Manalu",
+        "Raja Mangihut Pangihutan Manalu",
+        "Rolasti Sitanggang",
+        "Yuniarta Andriani Naibaho",
+
+    ],
+
+    "Radiologi":[
+        "Yosi Daniel, AMK",
+        "Maslinda Adelina Sinambela, AMR",
+        "Andre Jesaya Sitompul, AMd.Rad",
+        "Nova Dewi Siregar, AMR",
+        "Rafael Sydney Olympic Saragih",
+        "Dita Winanda",
+        "Christine Dear Hara Saragih",
+    ],
+
+    "Sanitasi":[
+        "Cindy Avrilta Sembiring, SKM",
+        "Yun Patriomi Sidabutar",
+    ],
+
+    "Cleaning Service":[
+        "",
     ],
 
 };
