@@ -9,6 +9,39 @@ let dataAPD = [];
 let dataHandHygiene = [];
 let aktivitasTerbaru = [];
 
+// ==========================================
+// FIREBASE DATABASE
+// ==========================================
+
+let firebaseSiap = false;
+
+async function muatDataFirebase() {
+    try {
+        const [hasilAPD, hasilHH] = await Promise.all([
+            db.collection("audit_apd").get(),
+            db.collection("audit_hand_hygiene").get()
+        ]);
+
+        dataAPD = hasilAPD.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        dataHandHygiene = hasilHH.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        firebaseSiap = true;
+
+        return true;
+
+    } catch (error) {
+        console.error("Gagal mengambil data Firebase:", error);
+        tampilkanAlert("Gagal mengambil data dari Firebase.", "danger");
+        return false;
+    }
+}
 
 
 // Daftar unit
@@ -436,15 +469,16 @@ const kegiatanAPD = [
 // ==========================================
 // NAVIGASI SIDEBAR
 // ==========================================
-
 document.addEventListener("DOMContentLoaded", function () {
 
-      // Memuat data dummy jika file dummy-data.js tersedia
-    if (typeof muatDataDummy === "function") {
-        muatDataDummy();
-    }
+    auth.onAuthStateChanged(async function (user) {
 
-    tampilkanDashboard();
+        if (!user) return;
+
+        const berhasil = await muatDataFirebase();
+
+        tampilkanDashboard();
+    
     // Navigasi halaman
     document.querySelectorAll("[data-page]").forEach(link => {
 
@@ -454,14 +488,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const halaman = this.dataset.page;
 
-            // Menghapus active
             document.querySelectorAll("[data-page]").forEach(item => {
                 item.classList.remove("active");
             });
 
             this.classList.add("active");
 
-            // Menampilkan halaman
             switch (halaman) {
 
                 case "dashboard":
@@ -517,9 +549,9 @@ document.addEventListener("DOMContentLoaded", function () {
             overlay.classList.remove("show");
         });
     }
+        });
 
 });
-
 
 // ==========================================
 // FUNGSI UMUM
@@ -972,7 +1004,7 @@ function tampilkanAPD() {
         <div class="mb-4">
             <h4 class="fw-bold">Audit Alat Pelindung Diri (APD)</h4>
             <p class="text-secondary">
-                Pilih jenis APD yang akan dilakukan penilaian.
+                Formulir Penilaian APD.
             </p>
         </div>
 
@@ -1105,7 +1137,7 @@ function tampilkanAPD() {
     // SIMPAN DATA APD
     // ==========================================
 
-    document.getElementById("formAPD").addEventListener("submit", function(e) {
+    document.getElementById("formAPD").addEventListener("submit", async function(e) {
 
         e.preventDefault();
 
@@ -1147,21 +1179,62 @@ function tampilkanAPD() {
             jawaban: jawaban
         };
 
-        // Simpan ke array
-        dataAPD.push(data);
+       // Simpan ke Firebase
+try {
 
-        aktivitasTerbaru.push({
-            tanggal: tanggal,
-            namaPenilai: "Kasmi",
-            jenis: "APD",
-            unit: unit,
-            kegiatan: kegiatan
-        });
+    const tombolSimpan = document.querySelector(
+        '#formAPD button[type="submit"]'
+    );
 
-        // Tampilkan kembali halaman APD
-        tampilkanAPD();
+    tombolSimpan.disabled = true;
+    tombolSimpan.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Menyimpan...
+    `;
 
-        tampilkanAlert("Penilaian APD berhasil disimpan.");
+    const hasilSimpan = await db.collection("audit_apd").add({
+        ...data,
+        dibuatPada: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    // Masukkan data yang berhasil disimpan ke array
+    dataAPD.push({
+        id: hasilSimpan.id,
+        ...data
+    });
+
+    aktivitasTerbaru.push({
+        tanggal: tanggal,
+        namaPenilai: "Kasmi",
+        jenis: "APD",
+        unit: unit,
+        kegiatan: kegiatan
+    });
+
+    tampilkanAPD();
+
+    tampilkanAlert(
+        "Penilaian APD berhasil disimpan ke Firebase."
+    );
+
+} catch (error) {
+    console.error("ERROR FIREBASE APD:", error);
+    console.error("Kode error:", error.code);
+    console.error("Pesan error:", error.message);
+
+    alert(
+        "Gagal menyimpan data APD!\n\n" +
+        "Kode: " + (error.code || "Tidak diketahui") +
+        "\nPesan: " + (error.message || "Tidak diketahui")
+    );
+
+    const tombolSimpan = document.querySelector('#formAPD button[type="submit"]');
+
+    if (tombolSimpan) {
+        tombolSimpan.disabled = false;
+        tombolSimpan.innerHTML = `<i class="bi bi-save me-1"></i> Simpan Penilaian`;
+    }
+}
 
     });
 
@@ -1265,7 +1338,7 @@ function tampilkanHandHygiene() {
                     <!-- CHECKLIST 5 MOMENTS -->
 
                     <h6 class="fw-bold mb-2">
-                        Pilih 5 Moments yang Akan Dinilai
+                        Pilih Moments yang Akan Dinilai
                     </h6>
 
                     <p class="text-secondary small">
@@ -1321,13 +1394,14 @@ function tampilkanHandHygiene() {
 
                     <div class="table-responsive">
 
-                       <table class="table table-bordered" id="tabelHH">
+                        <table class="table table-bordered" id="tabelHH">
                         <thead>
                             <tr>
                                 <th rowspan="2" class="text-center align-middle">No</th>
                                 <th rowspan="2" class="align-middle">5 Moments</th>
-                                <th colspan="2" class="text-center">Hand Wash</th>
-                                <th colspan="2" class="text-center">Hand Rub</th>
+                                <th colspan="2" class="text-center">Hand Wash (HW)</th>
+                                <th colspan="2" class="text-center">Hand Rub (HR)</th>
+                                <th rowspan="2" class="text-center align-middle">NA</th>
                             </tr>
                             <tr>
                                 <th class="text-center">Sesuai</th>
@@ -1363,7 +1437,13 @@ function tampilkanHandHygiene() {
                                         </td>
                                     `).join("")}
 
-                                  
+                                    <td class="text-center">
+                                        <input
+                                            type="radio"
+                                            name="na_${index}"
+                                            value="NA"
+                                            disabled>
+                                    </td>
                                 </tr>
                             `).join("")}
                         </tbody>
@@ -1429,11 +1509,6 @@ function tampilkanHandHygiene() {
         });
 
 
-    
-        // --------------------------------------
-        // CHECKBOX 5 MOMENTS
-        // --------------------------------------
-
 // ==========================================
 // CHECKBOX 5 MOMENTS
 // ==========================================
@@ -1471,7 +1546,7 @@ document.querySelectorAll(".checkbox-moment").forEach(checkbox => {
 
 
 // ==========================================
-// PILIH HW, HR
+// PILIH HW, HR, NA
 // ==========================================
 
 document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
@@ -1488,15 +1563,25 @@ document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
             `input[name="rub_${index}"]`
         );
 
+        const na = document.querySelector(
+            `input[name="na_${index}"]`
+        );
 
         if (this.name.startsWith("wash_")) {
 
             rub.forEach(input => input.checked = false);
-
+            if (na) na.checked = false;
 
         } else if (this.name.startsWith("rub_")) {
 
             wash.forEach(input => input.checked = false);
+            if (na) na.checked = false;
+
+        } else if (this.name.startsWith("na_")) {
+
+            wash.forEach(input => input.checked = false);
+            rub.forEach(input => input.checked = false);
+
         }
 
     });
@@ -1554,7 +1639,7 @@ document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
 // ==========================================
 
 document.getElementById("formHandHygiene")
-    .addEventListener("submit", function (e) {
+    .addEventListener("submit", async function (e) {
 
     e.preventDefault();
 
@@ -1586,10 +1671,14 @@ document.getElementById("formHandHygiene")
             `input[name="rub_${index}"]:checked`
         );
 
-        if (!wash && !rub ) {
+        const na = document.querySelector(
+            `input[name="na_${index}"]:checked`
+        );
+
+        if (!wash && !rub && !na) {
 
             tampilkanAlert(
-                `Silakan isi HW atau HR pada Moment ${index + 1}.`,
+                `Silakan isi HW, HR, atau NA pada Moment ${index + 1}.`,
                 "warning"
             );
 
@@ -1600,6 +1689,7 @@ document.getElementById("formHandHygiene")
             moment: moments[index],
             handWash: wash ? wash.value : null,
             handRub: rub ? rub.value : null,
+            na: na ? na.value : null
         });
 
     }
@@ -1619,19 +1709,66 @@ document.getElementById("formHandHygiene")
         moments: momentDipilih
     };
 
-    dataHandHygiene.push(data);
+    // Simpan ke Firebase
+try {
+
+    const tombolSimpan = document.querySelector(
+        '#formHandHygiene button[type="submit"]'
+    );
+
+    tombolSimpan.disabled = true;
+    tombolSimpan.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Menyimpan...
+    `;
+
+    const hasilSimpan = await db.collection("audit_hand_hygiene").add({
+        ...data,
+        dibuatPada: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    // Masukkan data yang berhasil disimpan ke array
+    dataHandHygiene.push({
+        id: hasilSimpan.id,
+        ...data
+    });
 
     aktivitasTerbaru.push({
         tanggal,
         jenis: "Hand Hygiene",
         unit,
         staf,
-        namaPenilai: "Kasmi",
+        namaPenilai: "Kasmi"
     });
 
     tampilkanHandHygiene();
 
-    tampilkanAlert("Penilaian Hand Hygiene berhasil disimpan.");
+    tampilkanAlert(
+        "Penilaian Hand Hygiene berhasil disimpan ke Firebase."
+    );
+
+} catch (error) {
+
+    console.error("Gagal menyimpan data Hand Hygiene:", error);
+
+    tampilkanAlert(
+        "Gagal menyimpan data Hand Hygiene. Periksa koneksi dan pengaturan Firebase.",
+        "danger"
+    );
+
+    const tombolSimpan = document.querySelector(
+        '#formHandHygiene button[type="submit"]'
+    );
+
+    if (tombolSimpan) {
+        tombolSimpan.disabled = false;
+        tombolSimpan.innerHTML = `
+            <i class="bi bi-save me-1"></i>
+            Simpan Penilaian
+        `;
+    }
+
+}
 
 });
 
@@ -2061,34 +2198,33 @@ function detailFormulirHH(item) {
     // EXPORT EXCEL
     // =====================================
 
-    document.getElementById('exportExcelTarik')
-        .addEventListener('click', () => {
 
-            if (typeof XLSX === 'undefined') {
+document.getElementById('exportExcelTarik')
+    .addEventListener('click', () => {
 
-                tampilkanAlert(
-                    'Library Excel belum dimuat. Periksa script XLSX di HTML.',
-                    'danger'
-                );
+        if (typeof XLSX === 'undefined') {
+            tampilkanAlert(
+                'Library Excel belum dimuat. Periksa script XLSX di HTML.',
+                'danger'
+            );
+            return;
+        }
 
-                return;
-            }
+        const data = ambilDataTarik();
 
-            const data = ambilDataTarik();
+        if (!data.length) {
+            tampilkanAlert(
+                'Tidak ada data untuk diekspor.',
+                'warning'
+            );
+            return;
+        }
 
-            if (!data.length) {
+        const jenis = document.getElementById('filterTarikJenis').value;
 
-                tampilkanAlert(
-                    'Tidak ada data untuk diekspor.',
-                    'warning'
-                );
-
-                return;
-            }
-
-            const jenis = document.getElementById('filterTarikJenis').value;
-
-
+        // =================================
+        // EXPORT APD
+        // =================================
 
         if (jenis === 'APD' || jenis === 'Semua') {
 
@@ -2096,181 +2232,249 @@ function detailFormulirHH(item) {
                 item.jenis === 'APD'
             );
 
-            
-        if (dataAPDExport.length) {
+            if (dataAPDExport.length) {
 
-            const headers = [
-                'Tanggal',
-                'Unit',
-                'Nama Penilai',
-                'Kegiatan'
-            ];
-
-            // Tambahkan kolom indikator APD
-            indikatorAPD.forEach((indikator, index) => {
-                headers.push(`Pertanyaan ${index + 1}`);
-                headers.push(`Jawaban ${index + 1}`);
-            });
-
-            const rows = dataAPDExport.map(item => {
-
-                const jawabanItem = Array.isArray(item.jawaban)
-                    ? item.jawaban
-                    : [];
-
-                const row = [
-                    formatTanggalExcel(item.tanggal),
-                    item.unit || '-',
-                    item.namaPenilai || '-',
-                    item.kegiatan || '-'
+                const headers = [
+                    'Tanggal',
+                    'Unit',
+                    'Nama Penilai',
+                    'Kegiatan'
                 ];
 
-                indikatorAPD.forEach(indikator => {
-
-                    const jawaban = jawabanItem.find(j =>
-                        j.indikator === indikator
+                indikatorAPD.forEach((indikator, index) => {
+                    headers.push(
+                        `Pertanyaan ${index + 1}`,
+                        `Jawaban ${index + 1}`
                     );
+                });
 
-                    row.push(indikator);
-                    row.push(jawaban ? jawaban.jawaban : '-');
+                const rows = dataAPDExport.map(item => {
+
+                    const jawabanItem = Array.isArray(item.jawaban)
+                        ? item.jawaban
+                        : [];
+
+                    const row = [
+                        formatTanggalExcel(item.tanggal),
+                        item.unit || '-',
+                        item.namaPenilai || '-',
+                        item.kegiatan || '-'
+                    ];
+
+                    indikatorAPD.forEach(indikator => {
+
+                        const jawaban = jawabanItem.find(j =>
+                            j.indikator === indikator
+                        );
+
+                        row.push(
+                            indikator,
+                            jawaban ? jawaban.jawaban : '-'
+                        );
+
+                    });
+
+                    return row;
+                });
+
+                const worksheet = XLSX.utils.aoa_to_sheet([
+                    headers,
+                    ...rows
+                ]);
+
+                aturStyleExcel(worksheet, headers);
+
+                const workbook = XLSX.utils.book_new();
+
+                XLSX.utils.book_append_sheet(
+                    workbook,
+                    worksheet,
+                    'Data APD'
+                );
+
+                XLSX.writeFile(
+                    workbook,
+                    `Data_Audit_APD_${new Date().toISOString().slice(0, 10)}.xlsx`
+                );
+            }
+        }
+
+        if (jenis === 'APD') return;
+
+        // =================================
+        // EXPORT HAND HYGIENE
+        // =================================
+
+    if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
+
+        const dataHHExport = data.filter(item =>
+            item.jenis === 'Hand Hygiene'
+        );
+
+        if (dataHHExport.length) {
+
+            // Ambil hanya moment yang sudah memiliki jawaban
+            const ambilMomentTerisi = (item) => {
+
+                return (item.moments || []).filter(m => {
+
+                    return (
+                        m.handWash === 'Sesuai' ||
+                        m.handWash === 'Tidak Sesuai' ||
+                        m.handRub === 'Sesuai' ||
+                        m.handRub === 'Tidak Sesuai' ||
+                        m.na === 'NA'
+                    );
 
                 });
 
+            };
+
+            // Cari jumlah moment terbanyak dari seluruh data
+            const maxMoment = Math.max(
+                ...dataHHExport.map(item =>
+                    ambilMomentTerisi(item).length
+                )
+            );
+
+            // Header Excel
+            const headers = [
+                'Tanggal',
+                'Nama Penilai',
+                'Unit',
+                'Nama yang Dinilai',
+                'Kegiatan'
+            ];
+
+            // Header moment dibuat secara dinamis
+            for (let i = 1; i <= maxMoment; i++) {
+
+                headers.push(
+                    `Moment ${i}`,
+                    `Jawaban ${i}`,
+                    `Nilai ${i}`
+                );
+
+            }
+
+            // Isi data Excel
+            const rows = dataHHExport.map(item => {
+
+                const row = [
+                    formatTanggalExcel(item.tanggal),
+                    item.namaPenilai || 'Kasmi',
+                    item.unit || '-',
+                    item.staf || '-',
+                    item.kegiatan || '-'
+                ];
+
+                const momentTerisi = ambilMomentTerisi(item);
+
+                momentTerisi.forEach(m => {
+
+                    let jawaban = '';
+                    let nilai = '';
+
+                    if (m.na === 'NA') {
+
+                        jawaban = '-';
+                        nilai = 'NA';
+
+                    } else if (
+                        m.handWash === 'Sesuai' ||
+                        m.handWash === 'Tidak Sesuai'
+                    ) {
+
+                        jawaban = 'Hand Wash';
+                        nilai = m.handWash;
+
+                    } else if (
+                        m.handRub === 'Sesuai' ||
+                        m.handRub === 'Tidak Sesuai'
+                    ) {
+
+                        jawaban = 'Hand Rub';
+                        nilai = m.handRub;
+
+                    }
+
+                    row.push(
+                        m.moment || '-',
+                        jawaban,
+                        nilai
+                    );
+
+                });
+
+                // Tambahkan kolom kosong jika jumlah moment lebih sedikit
+                const sisaMoment = maxMoment - momentTerisi.length;
+
+                for (let i = 0; i < sisaMoment; i++) {
+                    row.push('', '', '');
+                }
+
                 return row;
+
             });
 
+            // Buat worksheet
             const worksheet = XLSX.utils.aoa_to_sheet([
                 headers,
                 ...rows
             ]);
 
+            // Atur lebar kolom
+            worksheet['!cols'] = headers.map((header, index) => {
+
+                if (index === 0) return { wch: 15 };
+                if (index === 1) return { wch: 20 };
+                if (index === 2) return { wch: 20 };
+                if (index === 3) return { wch: 25 };
+                if (index === 4) return { wch: 20 };
+
+                if (header.startsWith('Moment')) return { wch: 30 };
+                if (header.startsWith('Jawaban')) return { wch: 15 };
+                if (header.startsWith('Nilai')) return { wch: 20 };
+
+                return { wch: 15 };
+
+            });
+
             aturStyleExcel(worksheet, headers);
 
+            // Buat workbook
             const workbook = XLSX.utils.book_new();
 
             XLSX.utils.book_append_sheet(
                 workbook,
                 worksheet,
-                'Data APD'
+                'Data Hand Hygiene'
             );
 
+            // Download Excel
             XLSX.writeFile(
                 workbook,
-                `Data_Audit_APD_${new Date().toISOString().slice(0, 10)}.xlsx`
+                `Data_Hand_Hygiene_${new Date().toISOString().slice(0, 10)}.xlsx`
+            );
+
+        }
+
+        if (jenis === 'Hand Hygiene') return;
+
+    }
+        // =================================
+        // EXPORT SEMUA AUDIT
+        // =================================
+
+        if (jenis === 'Semua') {
+            tampilkanAlert(
+                'Data APD dan Hand Hygiene berhasil diproses secara terpisah.',
+                'info'
             );
         }
 
+    });
 
-    if (jenis === 'APD') return;
-}
-
-// =================================
-// EXPORT HAND HYGIENE
-// =================================
-
-if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
-
-    const dataHHExport = data.filter(item =>
-        item.jenis === 'Hand Hygiene'
-    );
-
-    if (dataHHExport.length) {
-
-        const headers = [
-            'Tanggal',
-            'Unit',
-            'Nama yang Dinilai',
-            'Nama Penilai',
-            'Kegiatan'
-        ];
-
-        moments.forEach((moment, i) => {
-
-            headers.push(
-                `Moment ${i + 1}`,
-                `HW ${i + 1}`,
-                `HR ${i + 1}`
-            );
-
-        });
-
-        const rows = dataHHExport.map(item => {
-
-            const row = [
-                formatTanggalExcel(item.tanggal),
-                item.unit || '-',
-                item.staf || '-',
-                item.namaPenilai || 'Kasmi',
-                item.kegiatan || '-'
-            ];
-
-            moments.forEach(moment => {
-
-                const dataMoment = (item.moments || []).find(m =>
-                    m.moment === moment
-                );
-
-                if (!dataMoment) {
-
-                    row.push('-', '-', '-');
-
-                } else {
-
-                    row.push(
-                        dataMoment.moment || '-',
-                        dataMoment.handWash || '-',
-                        dataMoment.handRub || '-'
-                    );
-
-                }
-
-            });
-
-            return row;
-
-        });
-        
-        const worksheet = XLSX.utils.aoa_to_sheet([
-            headers,
-            ...rows
-        ]);
-
-        aturStyleExcel(worksheet, headers);
-
-        const workbook = XLSX.utils.book_new();
-
-        XLSX.utils.book_append_sheet(
-            workbook,
-            worksheet,
-            'Data Hand Hygiene'
-        );
-
-        XLSX.writeFile(
-            workbook,
-            `Data_Hand_Hygiene_${new Date().toISOString().slice(0, 10)}.xlsx`
-        );
-
-    }
-
-    if (jenis === 'Hand Hygiene') return;
-
-}
-
-
-            // =================================
-            // EXPORT SEMUA AUDIT
-            // =================================
-
-            if (jenis === 'Semua') {
-
-                tampilkanAlert(
-                    'Data APD dan Hand Hygiene berhasil diekspor secara terpisah. Pilih jenis audit untuk mengunduh masing-masing Excel.',
-                    'info'
-                );
-
-            }
-
-        });
 
 
     // =====================================

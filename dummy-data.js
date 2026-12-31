@@ -94,7 +94,7 @@ function muatDataDummy() {
     // 20 DATA DUMMY HAND HYGIENE
     // =================================================
 
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 5; i++) {
 
         const unit = daftarUnit[
             (i + 2) % daftarUnit.length
