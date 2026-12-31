@@ -1179,22 +1179,14 @@ function tampilkanHandHygiene() {
     dynamicContent.innerHTML = `
 
         <div class="mb-4">
-
-            <h4 class="fw-bold">
-                Audit Hand Hygiene
-            </h4>
+            <h4 class="fw-bold">Audit Hand Hygiene</h4>
 
             <p class="text-secondary">
                 Formulir penilaian kepatuhan kebersihan tangan berdasarkan 5 Moments.
             </p>
-
         </div>
 
-
-        <!-- IDENTITAS -->
-
         <div class="card dashboard-card mb-4">
-
             <div class="card-body p-4">
 
                 <h6 class="fw-bold mb-3">
@@ -1206,45 +1198,38 @@ function tampilkanHandHygiene() {
                     <div class="row g-3">
 
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                Tanggal
-                            </label>
+                            <label class="form-label">Tanggal</label>
 
                             <input type="date"
                                 class="form-control"
                                 id="tanggalHH"
                                 value="${new Date().toLocaleDateString("en-CA")}"
                                 required>
-
                         </div>
 
-
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                Unit
-                            </label>
-
+                            <label class="form-label">Unit</label>
                             ${pilihanUnit("unitHH")}
-
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label">Nama yang Dinilai</label>
+
                             <select class="form-select selectpicker"
-                                    id="stafHH"
-                                    data-live-search="true"
-                                    title="Pilih Nama yang dinilai"
-                        
-                                    required>
+                                id="stafHH"
+                                data-live-search="true"
+                                title="Pilih Nama yang dinilai"
+                                required>
                             </select>
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label">Kegiatan</label>
 
-                            <select class="form-select" id="kegiatanHH" required>
+                            <select class="form-select"
+                                id="kegiatanHH"
+                                required>
+
                                 <option value="">Pilih kegiatan</option>
 
                                 ${kegiatanHH.map(kegiatan => `
@@ -1258,11 +1243,7 @@ function tampilkanHandHygiene() {
 
                     </div>
 
-
                     <hr class="my-4">
-
-
-                    <!-- CHECKLIST 5 MOMENTS -->
 
                     <h6 class="fw-bold mb-2">
                         Pilih 5 Moments yang Akan Dinilai
@@ -1271,7 +1252,6 @@ function tampilkanHandHygiene() {
                     <p class="text-secondary small">
                         Centang moment yang akan dilakukan penilaian.
                     </p>
-
 
                     <div class="row g-2 mb-4">
 
@@ -1289,12 +1269,11 @@ function tampilkanHandHygiene() {
                                             id="moment_${index}"
                                             value="${index}">
 
-                                        <label class="form-check-label fw-semibold"
+                                        <label
+                                            class="form-check-label fw-semibold"
                                             for="moment_${index}">
 
                                             ${moment}
-
-                                      
 
                                         </label>
 
@@ -1308,71 +1287,82 @@ function tampilkanHandHygiene() {
 
                     </div>
 
-
                     <hr class="my-4">
-
-
-                    <!-- TABEL HAND HYGIENE -->
 
                     <h6 class="fw-bold mb-3">
                         Tabel Penilaian Hand Hygiene
                     </h6>
 
-
                     <div class="table-responsive">
 
-                       <table class="table table-bordered" id="tabelHH">
-                        <thead>
-                            <tr>
-                                <th rowspan="2" class="text-center align-middle">No</th>
-                                <th rowspan="2" class="align-middle">5 Moments</th>
-                                <th colspan="2" class="text-center">Hand Wash</th>
-                                <th colspan="2" class="text-center">Hand Rub</th>
-                            </tr>
-                            <tr>
-                                <th class="text-center">Sesuai</th>
-                                <th class="text-center">Tidak Sesuai</th>
-                                <th class="text-center">Sesuai</th>
-                                <th class="text-center">Tidak Sesuai</th>
-                            </tr>
-                        </thead>
+                        <table class="table table-bordered" id="tabelHH">
 
-                        <tbody>
-                            ${moments.map((moment, index) => `
-                                <tr id="rowMoment_${index}" class="moment-disabled">
-                                    <td class="text-center">${index + 1}</td>
-                                    <td><strong>${moment}</strong></td>
-
-                                    ${["Sesuai", "Tidak Sesuai"].map(nilai => `
-                                        <td class="text-center">
-                                            <input
-                                                type="radio"
-                                                name="wash_${index}"
-                                                value="${nilai}"
-                                                disabled>
-                                        </td>
-                                    `).join("")}
-
-                                    ${["Sesuai", "Tidak Sesuai"].map(nilai => `
-                                        <td class="text-center">
-                                            <input
-                                                type="radio"
-                                                name="rub_${index}"
-                                                value="${nilai}"
-                                                disabled>
-                                        </td>
-                                    `).join("")}
-
-                                  
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="text-center align-middle">No</th>
+                                    <th rowspan="2" class="align-middle">5 Moments</th>
+                                    <th colspan="2" class="text-center">Hand Wash (HW)</th>
+                                    <th colspan="2" class="text-center">Hand Rub (HR)</th>
+                                    <th rowspan="2" class="text-center align-middle">NA</th>
                                 </tr>
-                            `).join("")}
-                        </tbody>
-                    </table>
+
+                                <tr>
+                                    <th class="text-center">Sesuai</th>
+                                    <th class="text-center">Tidak Sesuai</th>
+                                    <th class="text-center">Sesuai</th>
+                                    <th class="text-center">Tidak Sesuai</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                ${moments.map((moment, index) => `
+
+                                    <tr id="rowMoment_${index}" class="moment-disabled">
+
+                                        <td class="text-center">${index + 1}</td>
+
+                                        <td>
+                                            <strong>${moment}</strong>
+                                        </td>
+
+                                        ${["Sesuai", "Tidak Sesuai"].map(nilai => `
+                                            <td class="text-center">
+                                                <input
+                                                    type="radio"
+                                                    name="wash_${index}"
+                                                    value="${nilai}"
+                                                    disabled>
+                                            </td>
+                                        `).join("")}
+
+                                        ${["Sesuai", "Tidak Sesuai"].map(nilai => `
+                                            <td class="text-center">
+                                                <input
+                                                    type="radio"
+                                                    name="rub_${index}"
+                                                    value="${nilai}"
+                                                    disabled>
+                                            </td>
+                                        `).join("")}
+
+                                        <td class="text-center">
+                                            <input
+                                                type="radio"
+                                                name="na_${index}"
+                                                value="NA"
+                                                disabled>
+                                        </td>
+
+                                    </tr>
+
+                                `).join("")}
+
+                            </tbody>
+
+                        </table>
 
                     </div>
-
-
-                    <!-- TOMBOL -->
 
                     <div class="d-flex justify-content-end gap-2 mt-4">
 
@@ -1394,246 +1384,284 @@ function tampilkanHandHygiene() {
                 </form>
 
             </div>
-
         </div>
-
 
     `;
 
-        // ==========================================
-        // DROPDOWN STAF HAND HYGIENE
-        // ==========================================
 
-        const unitHH = document.getElementById("unitHH");
-        const stafHH = document.getElementById("stafHH");
+    // ==========================================
+    // DROPDOWN STAF HAND HYGIENE
+    // ==========================================
 
-        unitHH.addEventListener("change", function () {
-            const unit = this.value;
-            const daftar = daftarStafPerUnit[unit] || [];
+    const unitHH = document.getElementById("unitHH");
+    const stafHH = document.getElementById("stafHH");
 
-            stafHH.innerHTML = "";
+    unitHH.addEventListener("change", function () {
 
-            daftar.forEach(nama => {
-                const option = document.createElement("option");
-                option.value = nama;
-                option.textContent = nama;
-                stafHH.appendChild(option);
-            });
+        const unit = this.value;
+        const daftar = daftarStafPerUnit[unit] || [];
 
-            stafHH.disabled = !unit;
+        stafHH.innerHTML = "";
 
-            // Refresh Bootstrap Select
-            if (typeof $ !== "undefined") {
-                $(stafHH).selectpicker("refresh");
-            }
+        daftar.forEach(nama => {
+
+            const option = document.createElement("option");
+
+            option.value = nama;
+            option.textContent = nama;
+
+            stafHH.appendChild(option);
+
         });
 
+        stafHH.disabled = !unit;
 
-    
-        // --------------------------------------
-        // CHECKBOX 5 MOMENTS
-        // --------------------------------------
-
-// ==========================================
-// CHECKBOX 5 MOMENTS
-// ==========================================
-
-document.querySelectorAll(".checkbox-moment").forEach(checkbox => {
-
-    checkbox.addEventListener("change", function () {
-
-        const index = this.value;
-        const row = document.getElementById(`rowMoment_${index}`);
-        const inputs = row.querySelectorAll("input[type='radio']");
-
-        if (this.checked) {
-
-            row.classList.remove("moment-disabled");
-
-            inputs.forEach(input => {
-                input.disabled = false;
-            });
-
-        } else {
-
-            row.classList.add("moment-disabled");
-
-            inputs.forEach(input => {
-                input.disabled = true;
-                input.checked = false;
-            });
-
+        if (typeof $ !== "undefined") {
+            $(stafHH).selectpicker("refresh");
         }
 
     });
 
-});
 
+    // ==========================================
+    // CHECKBOX 5 MOMENTS
+    // ==========================================
 
-// ==========================================
-// PILIH HW, HR
-// ==========================================
+    document.querySelectorAll(".checkbox-moment").forEach(checkbox => {
 
-document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
+        checkbox.addEventListener("change", function () {
 
-    radio.addEventListener("change", function () {
+            const index = this.value;
 
-        const index = this.name.split("_")[1];
+            const row = document.getElementById(`rowMoment_${index}`);
 
-        const wash = document.querySelectorAll(
-            `input[name="wash_${index}"]`
-        );
+            const inputs = row.querySelectorAll("input[type='radio']");
 
-        const rub = document.querySelectorAll(
-            `input[name="rub_${index}"]`
-        );
+            if (this.checked) {
 
+                row.classList.remove("moment-disabled");
 
-        if (this.name.startsWith("wash_")) {
+                inputs.forEach(input => {
+                    input.disabled = false;
+                });
 
-            rub.forEach(input => input.checked = false);
+            } else {
 
+                row.classList.add("moment-disabled");
 
-        } else if (this.name.startsWith("rub_")) {
+                inputs.forEach(input => {
+                    input.disabled = true;
+                    input.checked = false;
+                });
 
-            wash.forEach(input => input.checked = false);
-        }
+            }
+
+        });
 
     });
 
-});
+
+    // ==========================================
+    // PILIH HW, HR, NA
+    // ==========================================
+
+    document.querySelectorAll("#tabelHH input[type='radio']").forEach(radio => {
+
+        radio.addEventListener("change", function () {
+
+            const index = this.name.split("_")[1];
+
+            const wash = document.querySelectorAll(
+                `input[name="wash_${index}"]`
+            );
+
+            const rub = document.querySelectorAll(
+                `input[name="rub_${index}"]`
+            );
+
+            const na = document.querySelector(
+                `input[name="na_${index}"]`
+            );
+
+            if (this.name.startsWith("wash_")) {
+
+                rub.forEach(input => input.checked = false);
+
+                if (na) na.checked = false;
+
+            } else if (this.name.startsWith("rub_")) {
+
+                wash.forEach(input => input.checked = false);
+
+                if (na) na.checked = false;
+
+            } else if (this.name.startsWith("na_")) {
+
+                wash.forEach(input => input.checked = false);
+
+                rub.forEach(input => input.checked = false);
+
+            }
+
+        });
+
+    });
 
 
-
-    // --------------------------------------
+    // ==========================================
     // RESET FORM HAND HYGIENE
-    // --------------------------------------
+    // ==========================================
 
     document.getElementById("formHandHygiene")
         .addEventListener("reset", function() {
 
-        // Tunggu sampai proses reset bawaan HTML selesai
-        setTimeout(() => {
+            setTimeout(() => {
 
-            // Sembunyikan kembali nama staf jika diperlukan
-            const staf = document.getElementById("stafHH");
+                const staf = document.getElementById("stafHH");
 
-            staf.value = "";
-            
-            // Kembalikan semua checkbox 5 Moments
-            document.querySelectorAll(".checkbox-moment")
-                .forEach(checkbox => {
-                    checkbox.checked = false;
+                staf.value = "";
+
+                document.querySelectorAll(".checkbox-moment")
+                    .forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+
+                moments.forEach((moment, index) => {
+
+                    const row = document.getElementById(`rowMoment_${index}`);
+
+                    row.classList.add("moment-disabled");
+
+                    const radios = row.querySelectorAll(
+                        "input[type='radio']"
+                    );
+
+                    radios.forEach(radio => {
+                        radio.disabled = true;
+                        radio.checked = false;
+                    });
+
                 });
 
-            // Kembalikan semua baris menjadi disabled
-            moments.forEach((moment, index) => {
+            }, 0);
 
-                const row = document.getElementById(`rowMoment_${index}`);
+        });
 
-                row.classList.add("moment-disabled");
 
-                const radios = row.querySelectorAll(
-                    "input[type='radio']"
+    // ==========================================
+    // SIMPAN HAND HYGIENE
+    // ==========================================
+
+    document.getElementById("formHandHygiene")
+        .addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const momentDipilih = [];
+
+            const checkboxDipilih = document.querySelectorAll(
+                ".checkbox-moment:checked"
+            );
+
+            if (checkboxDipilih.length === 0) {
+
+                tampilkanAlert(
+                    "Silakan pilih minimal satu moment yang akan dinilai.",
+                    "warning"
                 );
 
-                radios.forEach(radio => {
-                    radio.disabled = true;
-                    radio.checked = false;
+                return;
+
+            }
+
+            for (const checkbox of checkboxDipilih) {
+
+                const index = Number(checkbox.value);
+
+                const wash = document.querySelector(
+                    `input[name="wash_${index}"]:checked`
+                );
+
+                const rub = document.querySelector(
+                    `input[name="rub_${index}"]:checked`
+                );
+
+                const na = document.querySelector(
+                    `input[name="na_${index}"]:checked`
+                );
+
+                if (!wash && !rub && !na) {
+
+                    tampilkanAlert(
+                        `Silakan isi HW, HR, atau NA pada Moment ${index + 1}.`,
+                        "warning"
+                    );
+
+                    return;
+
+                }
+
+                momentDipilih.push({
+
+                    moment: moments[index],
+
+                    handWash: wash ? wash.value : null,
+
+                    handRub: rub ? rub.value : null,
+
+                    na: na ? na.value : null
+
                 });
+
+            }
+
+            const tanggal = document.getElementById("tanggalHH").value;
+
+            const unit = document.getElementById("unitHH").value;
+
+            const staf = document.getElementById("stafHH").value;
+
+            const kegiatan = document.getElementById("kegiatanHH").value;
+
+            const data = {
+
+                tanggal,
+
+                unit,
+
+                staf,
+
+                namaPenilai: "Kasmi",
+
+                kegiatan,
+
+                jenis: "Hand Hygiene",
+
+                moments: momentDipilih
+
+            };
+
+            dataHandHygiene.push(data);
+
+            aktivitasTerbaru.push({
+
+                tanggal,
+
+                jenis: "Hand Hygiene",
+
+                unit,
+
+                staf,
+
+                namaPenilai: "Kasmi"
 
             });
 
-        }, 0);
+            tampilkanHandHygiene();
 
-    });
+            tampilkanAlert("Penilaian Hand Hygiene berhasil disimpan.");
 
-
-// ==========================================
-// SIMPAN HAND HYGIENE
-// ==========================================
-
-document.getElementById("formHandHygiene")
-    .addEventListener("submit", function (e) {
-
-    e.preventDefault();
-
-    const momentDipilih = [];
-
-    const checkboxDipilih = document.querySelectorAll(
-        ".checkbox-moment:checked"
-    );
-
-    if (checkboxDipilih.length === 0) {
-
-        tampilkanAlert(
-            "Silakan pilih minimal satu moment yang akan dinilai.",
-            "warning"
-        );
-
-        return;
-    }
-
-    for (const checkbox of checkboxDipilih) {
-
-        const index = Number(checkbox.value);
-
-        const wash = document.querySelector(
-            `input[name="wash_${index}"]:checked`
-        );
-
-        const rub = document.querySelector(
-            `input[name="rub_${index}"]:checked`
-        );
-
-        if (!wash && !rub ) {
-
-            tampilkanAlert(
-                `Silakan isi HW atau HR pada Moment ${index + 1}.`,
-                "warning"
-            );
-
-            return;
-        }
-
-        momentDipilih.push({
-            moment: moments[index],
-            handWash: wash ? wash.value : null,
-            handRub: rub ? rub.value : null,
         });
-
-    }
-
-    const tanggal = document.getElementById("tanggalHH").value;
-    const unit = document.getElementById("unitHH").value;
-    const staf = document.getElementById("stafHH").value;
-    const kegiatan = document.getElementById("kegiatanHH").value;
-
-    const data = {
-        tanggal,
-        unit,
-        staf,
-        namaPenilai: "Kasmi",
-        kegiatan,
-        jenis: "Hand Hygiene",
-        moments: momentDipilih
-    };
-
-    dataHandHygiene.push(data);
-
-    aktivitasTerbaru.push({
-        tanggal,
-        jenis: "Hand Hygiene",
-        unit,
-        staf,
-        namaPenilai: "Kasmi",
-    });
-
-    tampilkanHandHygiene();
-
-    tampilkanAlert("Penilaian Hand Hygiene berhasil disimpan.");
-
-});
 
 }
 
@@ -1804,7 +1832,7 @@ function tampilkanTarikData() {
     // HITUNG NILAI HAND HYGIENE
     // =====================================
 
-    function hitungNilaiHH(item) {
+function hitungNilaiHH(item) {
 
     const momentDipilih = item.moments || [];
 
@@ -2164,9 +2192,9 @@ function detailFormulirHH(item) {
     if (jenis === 'APD') return;
 }
 
-// =================================
+// ==========================================
 // EXPORT HAND HYGIENE
-// =================================
+// ==========================================
 
 if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
 
@@ -2176,67 +2204,154 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
 
     if (dataHHExport.length) {
 
+        // Ambil moment yang sudah dijawab
+        const ambilMomentTerisi = (item) => {
+
+            return (item.moments || []).filter(m => {
+
+                return (
+                    m.handWash === 'Sesuai' ||
+                    m.handWash === 'Tidak Sesuai' ||
+                    m.handRub === 'Sesuai' ||
+                    m.handRub === 'Tidak Sesuai' ||
+                    m.na === 'NA'
+                );
+
+            });
+
+        };
+
+
+        // Cari jumlah moment terbanyak
+        const maxMoment = Math.max(
+            ...dataHHExport.map(item =>
+                ambilMomentTerisi(item).length
+            )
+        );
+
+
+        // Header Excel
         const headers = [
             'Tanggal',
+            'Nama Penilai',
             'Unit',
             'Nama yang Dinilai',
-            'Nama Penilai',
             'Kegiatan'
         ];
 
-        moments.forEach((moment, i) => {
+
+        // Buat kolom dinamis
+        for (let i = 1; i <= maxMoment; i++) {
 
             headers.push(
-                `Moment ${i + 1}`,
-                `HW ${i + 1}`,
-                `HR ${i + 1}`
+                `Moment ${i}`,
+                `Jawaban ${i}`,
+                `Nilai ${i}`
             );
 
-        });
+        }
 
+
+        // Isi data Excel
         const rows = dataHHExport.map(item => {
 
             const row = [
+
                 formatTanggalExcel(item.tanggal),
-                item.unit || '-',
-                item.staf || '-',
+
                 item.namaPenilai || 'Kasmi',
+
+                item.unit || '-',
+
+                item.staf || '-',
+
                 item.kegiatan || '-'
+
             ];
 
-            moments.forEach(moment => {
+            const momentTerisi = ambilMomentTerisi(item);
 
-                const dataMoment = (item.moments || []).find(m =>
-                    m.moment === moment
-                );
+            momentTerisi.forEach(m => {
 
-                if (!dataMoment) {
+                let jawaban = '';
+                let nilai = '';
 
-                    row.push('-', '-', '-');
+                if (m.na === 'NA') {
 
-                } else {
+                    jawaban = 'NA';
+                    nilai = '-';
 
-                    row.push(
-                        dataMoment.moment || '-',
-                        dataMoment.handWash || '-',
-                        dataMoment.handRub || '-'
-                    );
+                } else if (
+                    m.handWash === 'Sesuai' ||
+                    m.handWash === 'Tidak Sesuai'
+                ) {
+
+                    jawaban = 'Hand Wash';
+                    nilai = m.handWash;
+
+                } else if (
+                    m.handRub === 'Sesuai' ||
+                    m.handRub === 'Tidak Sesuai'
+                ) {
+
+                    jawaban = 'Hand Rub';
+                    nilai = m.handRub;
 
                 }
 
+                row.push(
+                    m.moment || '-',
+                    jawaban,
+                    nilai
+                );
+
             });
+
+
+            // Tambahkan kolom kosong sesuai kebutuhan
+            const sisaMoment = maxMoment - momentTerisi.length;
+
+            for (let i = 0; i < sisaMoment; i++) {
+
+                row.push('', '', '');
+
+            }
 
             return row;
 
         });
-        
+
+
+        // Buat worksheet
         const worksheet = XLSX.utils.aoa_to_sheet([
             headers,
             ...rows
         ]);
 
+
+        // Atur lebar kolom
+        worksheet['!cols'] = headers.map((header, index) => {
+
+            if (index === 0) return { wch: 15 };
+            if (index === 1) return { wch: 20 };
+            if (index === 2) return { wch: 20 };
+            if (index === 3) return { wch: 25 };
+            if (index === 4) return { wch: 30 };
+
+            if (header.startsWith('Moment')) return { wch: 30 };
+            if (header.startsWith('Jawaban')) return { wch: 15 };
+            if (header.startsWith('Nilai')) return { wch: 20 };
+
+            return { wch: 15 };
+
+        });
+
+
+        // Style Excel
         aturStyleExcel(worksheet, headers);
 
+
+        // Buat workbook
         const workbook = XLSX.utils.book_new();
 
         XLSX.utils.book_append_sheet(
@@ -2245,9 +2360,18 @@ if (jenis === 'Hand Hygiene' || jenis === 'Semua') {
             'Data Hand Hygiene'
         );
 
+
+        // Download Excel
         XLSX.writeFile(
             workbook,
             `Data_Hand_Hygiene_${new Date().toISOString().slice(0, 10)}.xlsx`
+        );
+
+    } else {
+
+        tampilkanAlert(
+            'Tidak ada data Hand Hygiene untuk diekspor.',
+            'warning'
         );
 
     }
